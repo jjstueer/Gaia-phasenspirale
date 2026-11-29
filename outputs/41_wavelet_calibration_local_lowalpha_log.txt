@@ -1,0 +1,26 @@
+Sample=lowalpha, Sterne=451,013, Gewicht-Mittel=5.863
+Gitter: nt 220x180, erweitert 300x260 (PAD=40 Bins)
+Vorab-Fenster eingefroren am: 2026-11-16; Radius R_AP=8.0 km/s
+Kontrollkandidaten=750, verworfen nahe Fenster=143, verworfen mu<25=409, behalten=198
+Kontroll-Floor: Median=-2.39 %, 95%-Quantil alle=4.63 %
+  Hercules: frac0=7.51 %, floor95=4.80 %, p=0.0204 (n_sel=48, logmu=2.46)
+  Sirius: frac0=7.93 %, floor95=3.96 %, p=0.0323 (n_sel=30, logmu=2.68)
+  Hyades: frac0=9.14 %, floor95=3.96 %, p=0.0323 (n_sel=30, logmu=2.73)
+  Pleiades: frac0=4.25 %, floor95=3.96 %, p=0.0645 (n_sel=30, logmu=2.79)
+  Horn: frac0=2.71 %, floor95=4.84 %, p=0.1389 (n_sel=71, logmu=2.26)
+  HR 1614: frac0=-0.00 %, floor95=5.24 %, p=0.3511 (n_sel=93, logmu=2.07)
+  Arcturus classical: frac0=-5.90 %, floor95=2.81 %, p=0.4839 (n_sel=30, logmu=0.79)
+  AF06 / Arcturus g1: frac0=-4.91 %, floor95=3.54 %, p=0.5116 (n_sel=85, logmu=1.50)
+Ruhige Kontrollen: (-260,54) frac=-2.41 %, (-212,86) frac=-2.35 %, (-172,62) frac=-3.00 %, (-252,-74) frac=-3.37 %
+Hercules: f_sens sigma4=0.15629938689590103, sigma8=0.3452353310405831
+Sirius: f_sens sigma4=0.13539713798212807, sigma8=0.25515985049574214
+Hyades: f_sens sigma4=0.13158921561322498, sigma8=0.2724766533732681
+Pleiades: f_sens sigma4=0.12575547943344098, sigma8=0.22539864901178125
+Horn: f_sens sigma4=0.16399871361911297, sigma8=0.29039093821173245
+HR 1614: f_sens sigma4=0.18569436666801734, sigma8=0.33352693083434803
+Arcturus classical: f_sens sigma4=0.2562129218905182, sigma8=0.45158666923166974
+AF06 / Arcturus g1: f_sens sigma4=0.2247879134504501, sigma8=0.3370108736211564
+Ruhe 1 (-260, 54): f_sens sigma4=0.20584649853052658, sigma8=0.40729976387059114
+Ruhe 2 (-212, 86): f_sens sigma4=0.21122785874583633, sigma8=0.38414687643678236
+Ruhe 3 (-172, 62): f_sens sigma4=0.20518891334739256, sigma8=0.3487509555958962
+Ruhe 4 (-252, -74): f_sens sigma4=0.2191315446264423, sigma8=0.29363227369821376

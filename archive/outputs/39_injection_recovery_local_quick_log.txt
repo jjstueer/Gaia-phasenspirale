@@ -1,0 +1,34 @@
+Pre-registered windows frozen on 2026-11-16: Hercules (-196,22), Sirius (-249,-22), Hyades (-226,27), Pleiades (-224,-1), Horn (-206,-53), HR 1614 (-186,-28), Arcturus classical (-130,0), AF06 / Arcturus g1 (-155,0)
+Local sample: 3,846,968 stars, loaded in 1s. Nulls: base 20, per injection 6; shuffle width 15.0 km/s; window r=8.0 km/s
+Baseline nulls: 42s (2.10s each)
+Control windows: 298; frac median -0.5%, 5-95% [-19.7, +18.5]%, 99%: +25.4%
+Pre-registered windows (frac vs control floor, empirical p = share of control windows at least as high):
+  Hercules             frac   +4.8%   p_emp 0.143 vs 48 controls of similar density (floor95 +7.1%; vs all controls p 0.314); pure-noise z +23
+  Sirius               frac  +18.5%   p_emp 0.032 vs 30 controls of similar density (floor95 +4.6%; vs all controls p 0.054); pure-noise z +169
+  Hyades               frac  +14.3%   p_emp 0.032 vs 30 controls of similar density (floor95 +4.6%; vs all controls p 0.107); pure-noise z +93
+  Pleiades             frac   +4.6%   p_emp 0.097 vs 30 controls of similar density (floor95 +4.6%; vs all controls p 0.321); pure-noise z +42
+  Horn                 frac  +15.1%   p_emp 0.105 vs 75 controls of similar density (floor95 +16.4%; vs all controls p 0.097); pure-noise z +54
+  HR 1614              frac   -3.1%   p_emp 0.561 vs 81 controls of similar density (floor95 +17.0%; vs all controls p 0.572); pure-noise z -9
+  Arcturus classical   frac   -8.6%   p_emp 0.767 vs 59 controls of similar density (floor95 +21.5%; vs all controls p 0.732); pure-noise z -6
+  AF06 / Arcturus g1   frac   -7.7%   p_emp 0.716 vs 133 controls of similar density (floor95 +19.5%; vs all controls p 0.702); pure-noise z -12
+Injection points: 12 in 3 non-interacting groups; 1 widths x 2 sizes x 3 groups x 6 nulls
+  sigma 4, group 1/3, f=0.10: Hercules +4.2%, Sirius +3.4%, Horn +4.9%, Arcturus classical +4.6%, control (-180,94) +5.8%, control (-164,-74) +5.1%, control (-252,70) +3.2%, control (-148,62) +5.7%  [13s]
+  sigma 4, group 1/3, f=0.40: Hercules +15.0%, Sirius +11.9%, Horn +17.9%, Arcturus classical +19.4%, control (-180,94) +18.8%, control (-164,-74) +22.2%, control (-252,70) +13.1%, control (-148,62) +18.4%  [14s]
+  sigma 4, group 2/3, f=0.10: Hyades +3.4%, HR 1614 +4.4%  [13s]
+  sigma 4, group 2/3, f=0.40: Hyades +11.8%, HR 1614 +16.6%  [13s]
+  sigma 4, group 3/3, f=0.10: Pleiades +3.2%, AF06 / Arcturus g1 +3.1%  [13s]
+  sigma 4, group 3/3, f=0.40: Pleiades +11.0%, AF06 / Arcturus g1 +12.0%  [13s]
+Detection threshold f_det (clump weight inside window / window count): response >= the window's own floor95 from controls of similar density:
+  Hercules                 floor95  +7.1%  sigma4: f_det=0.181 (recovery 40% of injected)
+  Sirius                   floor95  +4.6%  sigma4: f_det=0.142 (recovery 32% of injected)
+  Hyades                   floor95  +4.6%  sigma4: f_det=0.142 (recovery 32% of injected)
+  Pleiades                 floor95  +4.6%  sigma4: f_det=0.155 (recovery 30% of injected)
+  Horn                     floor95 +16.4%  sigma4: f_det=0.365 (recovery 47% of injected)
+  HR 1614                  floor95 +17.0%  sigma4: f_det=>0.4 (recovery 43% of injected)
+  Arcturus classical       floor95 +21.5%  sigma4: f_det=>0.4 (recovery 47% of injected)
+  AF06 / Arcturus g1       floor95 +19.5%  sigma4: f_det=>0.4 (recovery 30% of injected)
+  control (-180,94)        floor95 +21.0%  sigma4: f_det=>0.4 (recovery 52% of injected)
+  control (-164,-74)       floor95 +21.2%  sigma4: f_det=0.382 (recovery 53% of injected)
+  control (-252,70)        floor95 +18.9%  sigma4: f_det=>0.4 (recovery 33% of injected)
+  control (-148,62)        floor95 +20.5%  sigma4: f_det=>0.4 (recovery 51% of injected)
+Total runtime 123s. Wrote C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\39_injection_recovery_local_quick.png, C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\39_injection_recovery_local_quick.json

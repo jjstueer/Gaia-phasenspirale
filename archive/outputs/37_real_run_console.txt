@@ -1,0 +1,18 @@
+Main sample (23_angular_momentum_wavelet.py definition: 7.5<R<8.7 kpc, |z|<1.0 kpc, poe>5.0): 8,633,422 stars (loaded in 3s)
+AF06/g1 aperture (23's own post-hoc box): Lz in [-1306,-913] kpc km/s, |vR|<=30
+
+=== Scheme B_Rstrat: 300 nulls ===
+    [B_Rstrat] 100/300 nulls, 309s
+    [B_Rstrat] 200/300 nulls, 605s
+    [B_Rstrat] 300/300 nulls, 891s
+  [B_Rstrat] 300 nulls in 891s (2.97s each)
+  AF06/g1 aperture: observed=104575, null mean=136072 +/- 188, z=-167.1, frac excess=-23.1%, p_emp=1.0000
+
+=== Scheme E_local_W80: 200 nulls ===
+    [E_local_W80] 100/200 nulls, 662s
+    [E_local_W80] 200/200 nulls, 1611s
+  [E_local_W80] 200 nulls in 1611s (8.05s each)
+  AF06/g1 aperture: observed=104575, null mean=129586 +/- 183, z=-136.5, frac excess=-19.3%, p_emp=1.0000
+
+Saved C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\scripts\..\outputs\37_af06_lz_randomized_null.png
+Total runtime 2510s

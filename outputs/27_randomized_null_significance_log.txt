@@ -1,0 +1,249 @@
+=== MAIN RUN ===
+Local subsample (r_cyl_sun_pc < 500pc): 3,846,968 stars (loaded in 1s)
+|vz| octile edges: [ 2.5  5.1  8.  11.3 15.5 21.2 30.7] km/s
+
+=== Scheme A_global: 400 nulls ===
+  [A_global] 400 nulls in 208s (0.52s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.36, max 4.99; largest >4.0σ region in a null: median 0.0, max 42 bins
+  real map: 38.8% of valid bins >+4.0σ, 53.0% < -4.0σ; min p_emp=0.0025
+  2 positive / 3 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 173.3σ at (-248,-23), centroid (-218,24), area 6218 bins, peak frac excess +46%
+    POS #2: peak 55.4σ at (-208,-68), centroid (-206,-82), area 1482 bins, peak frac excess +31%
+    NEG #1: peak -128.8σ at (-250,24), area 3331 bins
+    NEG #2: peak -96.9σ at (-200,-4), area 6048 bins
+    NEG #3: peak -44.7σ at (-255,-96), area 1138 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +52.6  frac= +16.3%  p_emp=0.0025  max bin Z=+66.6
+    Hercules inner (HDBSCAN)   z=   -5.0  frac=  -1.0%  p_emp=1.0000  max bin Z=+32.4
+    Sirius                     z= +203.8  frac= +40.1%  p_emp=0.0025  max bin Z=+173.3
+    Hyades-Pleiades            z= +114.3  frac= +17.7%  p_emp=0.0025  max bin Z=+119.9
+    arch -275                  z=   +6.6  frac=  +4.0%  p_emp=0.0025  max bin Z=+11.1
+    Arcturus classical         z=  -35.6  frac= -40.8%  p_emp=1.0000  max bin Z=-20.6
+    Arcturus g1/AF06           z=  -48.9  frac= -30.6%  p_emp=1.0000  max bin Z=-29.5
+  convergence 200 vs 400: corr=0.9995, median|dZ|=0.528, 99%|dZ|=5.660, regions 2 vs 2
+    aperture z @200: Hercules=+53.2, Hercules inner (HDBSCAN)=-5.3, Sirius=+204.9, Hyades-Pleiades=+113.9, arch -275=+6.3, Arcturus classical=-35.2, Arcturus g1/AF06=-48.3
+
+=== Scheme B_shell: 1000 nulls ===
+  [B_shell] 1000 nulls in 307s (0.31s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.24, max 5.07; largest >4.0σ region in a null: median 0.0, max 20 bins
+  real map: 38.8% of valid bins >+4.0σ, 52.9% < -4.0σ; min p_emp=0.0010
+  2 positive / 3 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 189.0σ at (-250,-24), centroid (-218,24), area 6218 bins, peak frac excess +49%
+    POS #2: peak 56.0σ at (-210,-56), centroid (-206,-82), area 1491 bins, peak frac excess +26%
+    NEG #1: peak -136.4σ at (-250,26), area 3335 bins
+    NEG #2: peak -93.5σ at (-202,-5), area 6025 bins
+    NEG #3: peak -45.7σ at (-253,-101), area 1136 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +59.2  frac= +16.3%  p_emp=0.0010  max bin Z=+70.8
+    Hercules inner (HDBSCAN)   z=   -5.4  frac=  -1.1%  p_emp=1.0000  max bin Z=+32.4
+    Sirius                     z= +227.8  frac= +40.2%  p_emp=0.0010  max bin Z=+189.0
+    Hyades-Pleiades            z= +116.4  frac= +17.6%  p_emp=0.0010  max bin Z=+112.4
+    arch -275                  z=   +6.3  frac=  +3.9%  p_emp=0.0010  max bin Z=+11.4
+    Arcturus classical         z=  -34.1  frac= -40.8%  p_emp=1.0000  max bin Z=-21.6
+    Arcturus g1/AF06           z=  -50.6  frac= -30.5%  p_emp=1.0000  max bin Z=-31.9
+  convergence 200 vs 1000: corr=0.9988, median|dZ|=0.726, 99%|dZ|=9.969, regions 2 vs 2
+    aperture z @200: Hercules=+58.9, Hercules inner (HDBSCAN)=-5.5, Sirius=+238.5, Hyades-Pleiades=+118.8, arch -275=+6.4, Arcturus classical=-35.2, Arcturus g1/AF06=-49.0
+
+=== Scheme C_shell_vz: 400 nulls ===
+  [C_shell_vz] 400 nulls in 106s (0.26s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.31, max 4.47; largest >4.0σ region in a null: median 0.0, max 14 bins
+  real map: 40.4% of valid bins >+4.0σ, 52.5% < -4.0σ; min p_emp=0.0025
+  1 positive / 3 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 175.6σ at (-250,-23), centroid (-215,2), area 8088 bins, peak frac excess +48%
+    NEG #1: peak -139.1σ at (-248,28), area 3411 bins
+    NEG #2: peak -97.7σ at (-201,-5), area 6013 bins
+    NEG #3: peak -43.9σ at (-254,-100), area 1098 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +57.5  frac= +17.7%  p_emp=0.0025  max bin Z=+69.4
+    Hercules inner (HDBSCAN)   z=   -2.5  frac=  -0.5%  p_emp=0.9975  max bin Z=+35.9
+    Sirius                     z= +207.8  frac= +39.2%  p_emp=0.0025  max bin Z=+175.6
+    Hyades-Pleiades            z= +116.2  frac= +16.3%  p_emp=0.0025  max bin Z=+107.7
+    arch -275                  z=   +8.5  frac=  +5.1%  p_emp=0.0025  max bin Z=+13.3
+    Arcturus classical         z=  -24.7  frac= -32.8%  p_emp=1.0000  max bin Z=-15.5
+    Arcturus g1/AF06           z=  -35.5  frac= -24.3%  p_emp=1.0000  max bin Z=-21.3
+  convergence 200 vs 400: corr=0.9994, median|dZ|=0.564, 99%|dZ|=5.664, regions 1 vs 1
+    aperture z @200: Hercules=+60.7, Hercules inner (HDBSCAN)=-2.5, Sirius=+215.8, Hyades-Pleiades=+120.3, arch -275=+8.7, Arcturus classical=-24.4, Arcturus g1/AF06=-35.5
+
+=== Scheme D_shell_vz_eig: 400 nulls ===
+  ellipsoid tilt per stratum (deg, major axis vs vphi axis): median 79.6, 10-90% [77.4, 82.4]
+  [D_shell_vz_eig] 400 nulls in 141s (0.35s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.34, max 4.55; largest >4.0σ region in a null: median 0.0, max 11 bins
+  real map: 43.4% of valid bins >+4.0σ, 49.6% < -4.0σ; min p_emp=0.0025
+  3 positive / 2 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 154.3σ at (-252,-12), centroid (-235,-22), area 5785 bins, peak frac excess +38%
+    POS #2: peak 69.7σ at (-193,36), centroid (-175,55), area 2912 bins, peak frac excess +30%
+    POS #3: peak 5.0σ at (-240,103), centroid (-241,103), area 22 bins, peak frac excess +10%
+    NEG #1: peak -108.5σ at (-203,-7), area 7190 bins
+    NEG #2: peak -89.3σ at (-260,-73), area 2761 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +39.5  frac= +11.0%  p_emp=0.0025  max bin Z=+63.9
+    Hercules inner (HDBSCAN)   z=  -52.4  frac= -10.0%  p_emp=1.0000  max bin Z=+3.7
+    Sirius                     z= +138.2  frac= +24.8%  p_emp=0.0025  max bin Z=+146.0
+    Hyades-Pleiades            z=  +87.0  frac= +12.4%  p_emp=0.0025  max bin Z=+97.3
+    arch -275                  z=  +31.8  frac= +21.3%  p_emp=0.0025  max bin Z=+29.6
+    Arcturus classical         z=  -16.6  frac= -24.6%  p_emp=1.0000  max bin Z=-11.4
+    Arcturus g1/AF06           z=  -17.7  frac= -12.6%  p_emp=1.0000  max bin Z=-8.4
+  convergence 200 vs 400: corr=0.9993, median|dZ|=0.544, 99%|dZ|=5.262, regions 3 vs 3
+    aperture z @200: Hercules=+39.8, Hercules inner (HDBSCAN)=-54.2, Sirius=+142.9, Hyades-Pleiades=+90.7, arch -275=+31.2, Arcturus classical=-16.6, Arcturus g1/AF06=-18.2
+
+=== Scheme E_local_W10: 200 nulls ===
+  [E_local_W10] 200 nulls in 448s (2.24s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.35, max 4.57; largest >4.0σ region in a null: median 0.0, max 17 bins
+  real map: 31.8% of valid bins >+4.0σ, 35.6% < -4.0σ; min p_emp=0.0050
+  8 positive / 7 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 75.7σ at (-250,-23), centroid (-239,-30), area 2066 bins, peak frac excess +15%
+    POS #2: peak 43.1σ at (-210,-56), centroid (-207,-63), area 740 bins, peak frac excess +17%
+    POS #3: peak 29.1σ at (-199,72), centroid (-185,61), area 2187 bins, peak frac excess +17%
+    POS #4: peak 25.8σ at (-268,41), centroid (-268,38), area 923 bins, peak frac excess +25%
+    POS #5: peak 11.8σ at (-181,-13), centroid (-180,-21), area 242 bins, peak frac excess +6%
+    POS #6: peak 8.6σ at (-232,103), centroid (-232,104), area 96 bins, peak frac excess +13%
+    POS #7: peak 6.3σ at (-187,-96), centroid (-186,-96), area 54 bins, peak frac excess +8%
+    POS #8: peak 4.9σ at (-163,-64), centroid (-163,-64), area 32 bins, peak frac excess +7%
+    NEG #1: peak -82.0σ at (-250,20), area 3728 bins
+    NEG #2: peak -43.6σ at (-229,-23), area 1019 bins
+    NEG #3: peak -20.8σ at (-262,-80), area 1218 bins
+    NEG #4: peak -13.7σ at (-254,81), area 272 bins
+    NEG #5: peak -13.2σ at (-164,-37), area 715 bins
+    NEG #6: peak -6.2σ at (-134,29), area 104 bins
+    NEG #7: peak -5.1σ at (-150,67), area 35 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +17.6  frac=  +4.1%  p_emp=0.0050  max bin Z=+18.3
+    Hercules inner (HDBSCAN)   z=  -11.8  frac=  -2.0%  p_emp=1.0000  max bin Z=+16.4
+    Sirius                     z=  +85.9  frac= +11.8%  p_emp=0.0050  max bin Z=+75.7
+    Hyades-Pleiades            z=  +88.8  frac= +10.8%  p_emp=0.0050  max bin Z=+74.2
+    arch -275                  z=  +20.4  frac= +11.6%  p_emp=0.0050  max bin Z=+23.3
+    Arcturus classical         z=   -3.1  frac=  -4.5%  p_emp=1.0000  max bin Z=-0.3
+    Arcturus g1/AF06           z=   -5.3  frac=  -3.9%  p_emp=1.0000  max bin Z=+0.5
+
+=== Scheme E_local_W15: 400 nulls ===
+  [E_local_W15] 400 nulls in 987s (2.47s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.33, max 4.58; largest >4.0σ region in a null: median 0.0, max 21 bins
+  real map: 35.0% of valid bins >+4.0σ, 43.6% < -4.0σ; min p_emp=0.0025
+  6 positive / 2 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 100.0σ at (-250,-23), centroid (-239,-30), area 2194 bins, peak frac excess +24%
+    POS #2: peak 51.9σ at (-210,-53), centroid (-204,-69), area 936 bins, peak frac excess +22%
+    POS #3: peak 41.3σ at (-196,68), centroid (-183,62), area 2633 bins, peak frac excess +27%
+    POS #4: peak 31.3σ at (-270,41), centroid (-271,35), area 1031 bins, peak frac excess +35%
+    POS #5: peak 8.1σ at (-232,105), centroid (-232,105), area 71 bins, peak frac excess +13%
+    POS #6: peak 7.3σ at (-181,-13), centroid (-180,-21), area 116 bins, peak frac excess +4%
+    NEG #1: peak -101.9σ at (-250,21), area 7393 bins
+    NEG #2: peak -28.9σ at (-260,-87), area 1318 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +22.9  frac=  +5.9%  p_emp=0.0025  max bin Z=+27.6
+    Hercules inner (HDBSCAN)   z=  -16.0  frac=  -2.8%  p_emp=1.0000  max bin Z=+16.0
+    Sirius                     z= +118.7  frac= +18.4%  p_emp=0.0025  max bin Z=+100.0
+    Hyades-Pleiades            z= +108.9  frac= +14.9%  p_emp=0.0025  max bin Z=+95.9
+    arch -275                  z=  +21.0  frac= +14.2%  p_emp=0.0025  max bin Z=+26.3
+    Arcturus classical         z=   -6.0  frac=  -9.0%  p_emp=1.0000  max bin Z=-2.0
+    Arcturus g1/AF06           z=  -10.7  frac=  -7.7%  p_emp=1.0000  max bin Z=-3.1
+  convergence 200 vs 400: corr=0.9994, median|dZ|=0.220, 99%|dZ|=3.853, regions 6 vs 6
+    aperture z @200: Hercules=+22.7, Hercules inner (HDBSCAN)=-16.8, Sirius=+120.0, Hyades-Pleiades=+102.2, arch -275=+19.1, Arcturus classical=-5.5, Arcturus g1/AF06=-10.3
+
+=== Scheme E_local_W25: 200 nulls ===
+  [E_local_W25] 200 nulls in 479s (2.40s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.32, max 4.99; largest >4.0σ region in a null: median 0.0, max 24 bins
+  real map: 38.0% of valid bins >+4.0σ, 49.2% < -4.0σ; min p_emp=0.0050
+  3 positive / 3 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 142.9σ at (-250,-25), centroid (-228,-43), area 3513 bins, peak frac excess +34%
+    POS #2: peak 65.1σ at (-198,72), centroid (-181,61), area 3103 bins, peak frac excess +48%
+    POS #3: peak 30.8σ at (-270,42), centroid (-275,30), area 991 bins, peak frac excess +34%
+    NEG #1: peak -118.5σ at (-250,28), area 2964 bins
+    NEG #2: peak -71.2σ at (-205,-4), area 5543 bins
+    NEG #3: peak -35.3σ at (-252,-103), area 1344 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +32.3  frac=  +9.2%  p_emp=0.0050  max bin Z=+41.8
+    Hercules inner (HDBSCAN)   z=  -11.4  frac=  -2.3%  p_emp=1.0000  max bin Z=+20.6
+    Sirius                     z= +164.4  frac= +27.0%  p_emp=0.0050  max bin Z=+142.9
+    Hyades-Pleiades            z= +120.9  frac= +17.4%  p_emp=0.0050  max bin Z=+107.9
+    arch -275                  z=  +16.4  frac= +10.6%  p_emp=0.0050  max bin Z=+22.8
+    Arcturus classical         z=  -14.0  frac= -19.2%  p_emp=1.0000  max bin Z=-6.9
+    Arcturus g1/AF06           z=  -22.2  frac= -15.4%  p_emp=1.0000  max bin Z=-11.1
+
+Aperture fractional excess, real vs smooth-mock bias floor (real - mock = bias-corrected):
+  B_shell      Hercules                   real  +16.3% (z  +59.2)  mock  +13.7% (z  +44.9)  real-mock   +2.6%
+  B_shell      Hercules inner (HDBSCAN)   real   -1.1% (z   -5.4)  mock   +8.0% (z  +40.4)  real-mock   -9.2%
+  B_shell      Sirius                     real  +40.2% (z +227.8)  mock  +10.3% (z  +50.9)  real-mock  +29.9%
+  B_shell      Hyades-Pleiades            real  +17.6% (z +116.4)  mock   +1.2% (z   +8.0)  real-mock  +16.5%
+  B_shell      arch -275                  real   +3.9% (z   +6.3)  mock  -20.7% (z  -35.4)  real-mock  +24.6%
+  B_shell      Arcturus classical         real  -40.8% (z  -34.1)  mock  -47.0% (z  -47.8)  real-mock   +6.2%
+  B_shell      Arcturus g1/AF06           real  -30.5% (z  -50.6)  mock  -36.8% (z  -47.4)  real-mock   +6.3%
+  E_local_W15  Hercules                   real   +5.9% (z  +22.9)  mock   +3.7% (z  +13.4)  real-mock   +2.2%
+  E_local_W15  Hercules inner (HDBSCAN)   real   -2.8% (z  -16.0)  mock   +2.3% (z  +12.4)  real-mock   -5.1%
+  E_local_W15  Sirius                     real  +18.4% (z +118.7)  mock   +2.0% (z  +10.6)  real-mock  +16.4%
+  E_local_W15  Hyades-Pleiades            real  +14.9% (z +108.9)  mock   +0.3% (z   +1.6)  real-mock  +14.7%
+  E_local_W15  arch -275                  real  +14.2% (z  +21.0)  mock   -6.2% (z  -11.1)  real-mock  +20.4%
+  E_local_W15  Arcturus classical         real   -9.0% (z   -6.0)  mock   -8.8% (z   -6.1)  real-mock   -0.1%
+  E_local_W15  Arcturus g1/AF06           real   -7.7% (z  -10.7)  mock  -14.0% (z  -15.7)  real-mock   +6.3%
+
+Saved C:\Users\<user>\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\scripts\..\outputs\27_randomized_null_significance.png
+Total runtime 2686s
+
+=== MOCK (negative control) ===
+Local subsample (r_cyl_sun_pc < 500pc): 3,846,968 stars (loaded in 1s)
+|vz| octile edges: [ 2.5  5.1  8.  11.3 15.5 21.2 30.7] km/s
+MOCK mode: velocities replaced by a smooth 2-comp GMM sample (means [[-225.4, -2.8], [-173.5, 3.2]])
+
+=== Scheme B_shell: 200 nulls ===
+  [B_shell] 200 nulls in 60s (0.30s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.33, max 4.66; largest >4.0σ region in a null: median 0.0, max 20 bins
+  real map: 34.9% of valid bins >+4.0σ, 58.3% < -4.0σ; min p_emp=0.0050
+  1 positive / 2 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 49.6σ at (-193,47), centroid (-225,-0), area 7411 bins, peak frac excess +26%
+    NEG #1: peak -47.9σ at (-193,-47), area 7947 bins
+    NEG #2: peak -47.8σ at (-246,50), area 4446 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +44.9  frac= +13.7%  p_emp=0.0050  max bin Z=+43.0
+    Hercules inner (HDBSCAN)   z=  +40.4  frac=  +8.0%  p_emp=0.0050  max bin Z=+40.2
+    Sirius                     z=  +50.9  frac= +10.3%  p_emp=0.0050  max bin Z=+40.1
+    Hyades-Pleiades            z=   +8.0  frac=  +1.2%  p_emp=0.0050  max bin Z=+19.0
+    arch -275                  z=  -35.4  frac= -20.7%  p_emp=1.0000  max bin Z=-21.7
+    Arcturus classical         z=  -47.8  frac= -47.0%  p_emp=1.0000  max bin Z=-30.4
+    Arcturus g1/AF06           z=  -47.4  frac= -36.8%  p_emp=1.0000  max bin Z=-27.9
+
+=== Scheme E_local_W15: 200 nulls ===
+  [E_local_W15] 200 nulls in 551s (2.76s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.38, max 4.81; largest >4.0σ region in a null: median 0.0, max 32 bins
+  real map: 26.9% of valid bins >+4.0σ, 40.7% < -4.0σ; min p_emp=0.0050
+  1 positive / 2 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 13.1σ at (-196,48), centroid (-224,1), area 5524 bins, peak frac excess +6%
+    NEG #1: peak -15.4σ at (-196,-60), area 4875 bins
+    NEG #2: peak -12.4σ at (-253,47), area 3486 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +13.4  frac=  +3.7%  p_emp=0.0050  max bin Z=+11.9
+    Hercules inner (HDBSCAN)   z=  +12.4  frac=  +2.3%  p_emp=0.0050  max bin Z=+11.6
+    Sirius                     z=  +10.6  frac=  +2.0%  p_emp=0.0050  max bin Z=+8.5
+    Hyades-Pleiades            z=   +1.6  frac=  +0.3%  p_emp=0.0597  max bin Z=+3.7
+    arch -275                  z=  -11.1  frac=  -6.2%  p_emp=1.0000  max bin Z=-5.7
+    Arcturus classical         z=   -6.1  frac=  -8.8%  p_emp=1.0000  max bin Z=-2.7
+    Arcturus g1/AF06           z=  -15.7  frac= -14.0%  p_emp=1.0000  max bin Z=-8.9
+
+Validation run (mock): plot not written. Total runtime 668s
+
+=== INJECT 5% at classical Arcturus (60 nulls, E15) ===
+Local subsample (r_cyl_sun_pc < 500pc): 3,846,968 stars (loaded in 2s)
+|vz| octile edges: [ 2.5  5.1  8.  11.3 15.5 21.2 30.7] km/s
+INJECT mode: added 78 clump stars at Arcturus classical (target 5.0% of aperture weighted count 3,135)
+
+=== Scheme E_local_W15: 60 nulls ===
+  [E_local_W15] 60 nulls in 194s (3.24s each)
+  null-vs-null look-elsewhere: max-Z over map median 3.29, max 4.07; largest >4.0σ region in a null: median 0.0, max 2 bins
+  real map: 35.0% of valid bins >+4.0σ, 43.3% < -4.0σ; min p_emp=0.0164
+  6 positive / 2 negative regions (>4.0σ, >=20 bins):
+    POS #1: peak 100.5σ at (-254,-13), centroid (-239,-31), area 2201 bins, peak frac excess +20%
+    POS #2: peak 54.5σ at (-208,-57), centroid (-204,-69), area 940 bins, peak frac excess +24%
+    POS #3: peak 42.4σ at (-196,68), centroid (-183,62), area 2617 bins, peak frac excess +26%
+    POS #4: peak 32.3σ at (-268,41), centroid (-272,35), area 1044 bins, peak frac excess +33%
+    POS #5: peak 9.2σ at (-232,105), centroid (-232,105), area 68 bins, peak frac excess +14%
+    POS #6: peak 7.6σ at (-181,-13), centroid (-180,-21), area 117 bins, peak frac excess +4%
+    NEG #1: peak -112.4σ at (-250,19), area 7347 bins
+    NEG #2: peak -34.4σ at (-257,-91), area 1319 bins
+  targeted apertures (r=8 km/s):
+    Hercules                   z=  +22.1  frac=  +5.8%  p_emp=0.0164  max bin Z=+24.2
+    Hercules inner (HDBSCAN)   z=  -14.5  frac=  -2.8%  p_emp=1.0000  max bin Z=+17.9
+    Sirius                     z= +107.1  frac= +18.4%  p_emp=0.0164  max bin Z=+97.3
+    Hyades-Pleiades            z=  +82.7  frac= +14.9%  p_emp=0.0164  max bin Z=+83.3
+    arch -275                  z=  +27.5  frac= +14.2%  p_emp=0.0164  max bin Z=+31.8
+    Arcturus classical         z=   -4.4  frac=  -6.8%  p_emp=1.0000  max bin Z=-1.0
+    Arcturus g1/AF06           z=  -11.9  frac=  -7.9%  p_emp=1.0000  max bin Z=-3.0
+
+Plot skipped (needs B and E_local_W15). Total runtime 197s

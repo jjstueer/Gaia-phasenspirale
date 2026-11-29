@@ -1,0 +1,417 @@
+<meta charset="utf-8">
+<title>Phasenspirale DR4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: Kopf mit Grundidee, darunter EIN Flowchart als Raster (Zeilen = Arbeitsschritte, Spalten = Spuren) mit SVG-Pfeilen; Klick oder Rundgang öffnet die Erklärung rechts. */
+:root {
+  --bg: #f2f4f7; --surface: #ffffff; --surface-2: #e8ecf1; --ink: #142030; --muted: #586474; --line: #ccd3dc;
+  --accent: #2b5d8c; --now: #d4142a;
+  --tS: #4a5a6e; --tA: #0d7a70; --tW: #4c47d9; --tL: #a95807; --tH: #b5195b;
+  --flow: #8693a3; --cross: #c2410c; --data: #7e22ce;
+  --f-display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0d1116; --surface: #161c24; --surface-2: #1f2731; --ink: #e6ebf1; --muted: #9da8b6; --line: #2d3744;
+  --accent: #82b3e3; --now: #ff5c6c;
+  --tS: #a7b4c4; --tA: #2fd3bf; --tW: #9b96ff; --tL: #f2a541; --tH: #f477b5;
+  --flow: #5d6978; --cross: #fb923c; --data: #c084fc;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0d1116; --surface: #161c24; --surface-2: #1f2731; --ink: #e6ebf1; --muted: #9da8b6; --line: #2d3744;
+  --accent: #82b3e3; --now: #ff5c6c;
+  --tS: #a7b4c4; --tA: #2fd3bf; --tW: #9b96ff; --tL: #f2a541; --tH: #f477b5;
+  --flow: #5d6978; --cross: #fb923c; --data: #c084fc;
+  color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.5; margin: 0; }
+.wrap { max-width: 1360px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 30px 70px; display: flex; flex-direction: column; gap: 34px; }
+h1, h2, h3 { font-family: var(--f-display); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.08; }
+h2 { font-size: 22px; }
+p { margin: 0; }
+.eyebrow { font-size: 12px; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+
+.top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
+.top .lead { display: flex; flex-direction: column; gap: 14px; }
+.top .lead p { color: var(--muted); max-width: 60ch; font-size: 16px; }
+.idea { display: flex; flex-direction: column; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; }
+.idea ol { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.start { align-self: flex-start; font: inherit; font-weight: 600; font-size: 15px; padding: 10px 18px; border-radius: 8px; border: 0; background: var(--accent); color: var(--surface); cursor: pointer; }
+.start:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 13.5px; color: var(--muted); align-items: center; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 16px; border-radius: 4px; border: 1.5px solid var(--ink); background: var(--surface); }
+.sw.next { border-style: dashed; background: transparent; }
+.sw.result { border-width: 2.5px; background: var(--surface-2); }
+.ln { width: 30px; height: 0; border-top: 2px solid var(--flow); }
+.ln.cross { border-top: 2px dashed var(--cross); }
+.ln.data { border-top: 2px dotted var(--data); }
+.tk { width: 11px; height: 11px; border-radius: 50%; }
+
+.chart-box { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow-x: auto; }
+.chart { position: relative; min-width: 1140px; padding: 26px 30px 30px 18px; }
+.grid { position: relative; z-index: 1; display: grid; grid-template-columns: 92px repeat(4, minmax(0, 1fr)); column-gap: 34px; row-gap: 46px; }
+.rowlbl { font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; align-self: center; text-align: right; padding-right: 4px; }
+.colhead { font-family: var(--f-display); font-weight: 700; font-size: 15px; color: var(--tc); align-self: end; padding-bottom: 0; }
+svg.edges { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; overflow: visible; }
+.e-flow { stroke: var(--flow); stroke-width: 1.7; fill: none; }
+.e-cross { stroke: var(--cross); stroke-width: 1.8; fill: none; stroke-dasharray: 6 5; }
+.e-data { stroke: var(--data); stroke-width: 1.8; fill: none; stroke-dasharray: 2 4; stroke-linecap: round; }
+.e-lbl rect { fill: var(--surface); }
+.e-lbl text { font-family: var(--f-body); font-size: 11.5px; font-weight: 600; }
+.e-lbl.cross text { fill: var(--cross); }
+.e-lbl.data text { fill: var(--data); }
+.edges .hl { stroke-width: 3; }
+
+.node { font: inherit; color: inherit; text-align: left; position: relative; display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 11px; border-radius: 9px; border: 1.5px solid var(--tc); background: var(--surface); cursor: pointer; min-height: 74px; transition: box-shadow .15s, transform .15s; }
+.node.S { --tc: var(--tS); }
+.node.A { --tc: var(--tA); } .node.W { --tc: var(--tW); } .node.L { --tc: var(--tL); } .node.H { --tc: var(--tH); }
+.node.next { border-style: dashed; background: var(--bg); }
+.node.result { border-width: 2.5px; background: color-mix(in srgb, var(--tc) 9%, var(--surface)); }
+.node:hover { box-shadow: 0 4px 16px color-mix(in srgb, var(--tc) 25%, transparent); transform: translateY(-1px); }
+.node:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.node.active { box-shadow: 0 0 0 3px var(--tc); }
+.node.now { outline: 3px solid var(--now); outline-offset: 4px; animation: nowpulse 2.2s ease-in-out infinite; }
+.node.now .nowtag { position: absolute; bottom: -12px; left: 10px; font-size: 10.5px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; padding: 1px 8px; border-radius: 999px; background: var(--now); color: #fff; white-space: nowrap; }
+@keyframes nowpulse { 50% { outline-offset: 8px; outline-color: color-mix(in srgb, var(--now) 45%, transparent); } }
+@media (prefers-reduced-motion: reduce) { .node.now { animation: none; } }
+.nowbar { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; font: inherit; text-align: left; color: inherit; cursor: pointer; background: color-mix(in srgb, var(--now) 9%, var(--surface)); border: 1.5px solid var(--now); border-radius: 10px; padding: 10px 14px; }
+.nowbar .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--now); flex: none; animation: nowdot 1.4s ease-in-out infinite; }
+@keyframes nowdot { 50% { opacity: .25; } }
+.nowbar b { color: var(--now); text-transform: uppercase; letter-spacing: .06em; font-size: 12.5px; }
+.nowbar small { color: var(--muted); }
+.sw.now { outline: 2.5px solid var(--now); outline-offset: 2px; }
+.node .t { font-weight: 600; font-size: 14px; line-height: 1.28; }
+.node .no { font-family: var(--f-mono); font-size: 11px; color: var(--tc); margin-right: 6px; font-weight: 500; }
+.node .s { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.node .badge { position: absolute; top: -9px; right: 10px; font-size: 10.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; padding: 1px 7px; border-radius: 999px; background: var(--surface); border: 1px solid var(--tc); color: var(--tc); }
+
+.below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.panel ol, .panel ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 9px; }
+.panel p { color: var(--muted); }
+
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(520px, 100%); z-index: 30; background: var(--surface); border-left: 1px solid var(--line); box-shadow: -12px 0 40px rgba(0,0,0,.22); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); padding-right: env(safe-area-inset-right, 0px); }
+.d-head { display: flex; justify-content: space-between; gap: 12px; align-items: flex-start; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
+.d-head .meta { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; color: var(--tc); }
+.d-head h2 { font-size: 21px; margin-top: 4px; }
+.d-head .sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+.btn { font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 7px; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); cursor: pointer; flex: none; }
+.btn:disabled { opacity: .4; cursor: default; }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.d-body { overflow-y: auto; padding: 16px 22px 26px; display: flex; flex-direction: column; gap: 16px; }
+.d-body img { width: 100%; border-radius: 7px; border: 1px solid var(--line); background: #fff; }
+.d-sec h3 { font-family: var(--f-body); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin-bottom: 4px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; }
+.links button { font: inherit; font-size: 13px; padding: 3px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.links button em { font-style: normal; color: var(--cross); font-weight: 600; }
+.d-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 12px 22px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
+
+.zoomable { cursor: zoom-in; display: block; position: relative; }
+.zoomable .hint { position: absolute; right: 8px; bottom: 8px; font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: rgba(20,32,48,.82); color: #fff; pointer-events: none; }
+.lb { position: fixed; inset: 0; z-index: 60; background: rgba(8,12,18,.94); display: flex; flex-direction: column; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.lb-bar { display: flex; gap: 8px; align-items: center; padding: 10px max(14px, env(safe-area-inset-right, 0px)) 10px max(14px, env(safe-area-inset-left, 0px)); color: #e6ebf1; font-size: 14px; }
+.lb-bar .cap { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lb-bar button { font: inherit; font-size: 15px; min-width: 38px; padding: 6px 10px; border-radius: 7px; border: 1px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff; cursor: pointer; }
+.lb-bar button:focus-visible { outline: 2px solid #82b3e3; }
+.lb-view { flex: 1; overflow: auto; cursor: grab; touch-action: none; }
+.lb-view.drag { cursor: grabbing; }
+.lb-view img { display: block; margin: auto; background: #fff; max-width: none; user-select: none; -webkit-user-drag: none; }
+@media (min-width: 821px) { .drawer { width: min(680px, 100%); } }
+@media (max-width: 820px) { .top, .below { grid-template-columns: 1fr; } .d-head, .d-body, .d-foot { padding-left: 16px; padding-right: 16px; } }
+@media (prefers-reduced-motion: reduce) { .node { transition: none; } .node:hover { transform: none; } }
+</style>
+
+<div class="wrap">
+  <section class="top">
+    <div class="lead">
+      <span class="eyebrow" id="date"></span>
+      <h1 id="title"></h1>
+      <p id="subtitle"></p>
+      <button class="nowbar" id="nowbar" type="button" hidden><i class="dot"></i><b id="now-lbl"></b><span id="now-txt"></span><small id="now-upd"></small></button>
+      <button class="start" id="tour" type="button">Rundgang starten</button>
+    </div>
+    <div class="idea">
+      <span class="eyebrow">Die Idee in drei Sätzen</span>
+      <ol id="idea"></ol>
+    </div>
+  </section>
+
+  <section style="display:flex;flex-direction:column;gap:14px" aria-labelledby="h-chart">
+    <h2 id="h-chart">Der Weg von den Daten zu den Ergebnissen</h2>
+    <div class="legend">
+      <span><i class="sw"></i>Schritt, der steht</span>
+      <span><i class="sw next"></i>nächster Schritt</span>
+      <span><i class="sw result"></i>Ergebnis</span>
+      <span id="nowlegend" hidden><i class="sw now"></i>hier arbeite ich gerade</span>
+      <span><i class="ln"></i>Ablauf</span>
+      <span><i class="ln cross"></i>Querverbindung</span>
+      <span><i class="ln data"></i>zusätzliche Daten</span>
+      <span id="tracklegend" style="display:inline-flex;gap:16px;flex-wrap:wrap"></span>
+    </div>
+    <div class="chart-box">
+      <div class="chart" id="chart">
+        <svg class="edges" id="edges" aria-hidden="true"></svg>
+        <div class="grid" id="grid"></div>
+      </div>
+    </div>
+    <p style="color:var(--muted);font-size:13.5px">Klick auf einen Kasten öffnet die Erklärung. Der Rundgang geht alle Schritte der Reihe nach durch.</p>
+  </section>
+
+  <section class="below">
+    <div class="panel">
+      <h2>Offene Fragen</h2>
+      <ol id="questions"></ol>
+    </div>
+    <div class="panel">
+      <h2>So liest man den Flowchart</h2>
+      <ul id="howto"></ul>
+    </div>
+  </section>
+</div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="false" aria-labelledby="d-title" hidden>
+  <div class="d-head">
+    <div style="min-width:0">
+      <div class="meta" id="d-meta"></div>
+      <h2 id="d-title"></h2>
+      <p class="sub" id="d-sub"></p>
+    </div>
+    <button class="btn" id="d-close" type="button">Schließen</button>
+  </div>
+  <div class="d-body" id="d-body"></div>
+  <div class="d-foot">
+    <button class="btn" id="d-prev" type="button">← Zurück</button>
+    <span id="d-pos"></span>
+    <button class="btn" id="d-next" type="button">Weiter →</button>
+  </div>
+</aside>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Graph vergrößert" hidden>
+  <div class="lb-bar">
+    <span class="cap" id="lb-cap"></span>
+    <button type="button" id="lb-out" aria-label="Verkleinern">−</button>
+    <button type="button" id="lb-fit">Einpassen</button>
+    <button type="button" id="lb-one">100 %</button>
+    <button type="button" id="lb-in" aria-label="Vergrößern">+</button>
+    <button type="button" id="lb-close">Schließen</button>
+  </div>
+  <div class="lb-view" id="lb-view"><img id="lb-img" alt=""></div>
+</div>
+
+<script>
+const D = {"title": "Die vertikale Phasenspirale – vorab registriert für Gaia DR4", "subtitle": "Zwei feste Fragen an die Spirale, kalibriert an Mock-Sternen, getestet an Sternen, die erst DR4 mit Geschwindigkeit liefert", "date": "Stand 20. November 2026", "now": {"node": "hardening", "label": "Hier arbeite ich gerade", "updated": "29.11.2026, 03:06", "text": "Regressionslauf Fake-DR4 45→55: bit-gleich mit 24.11.; wartet auf --name für das Einfrieren"}, "idea": ["Ein Stoß hat vor einigen hundert Millionen Jahren viele Scheibensterne gleichzeitig vertikal angeschubst; weil Sterne mit großem Ausschlag langsamer pendeln, hat sich das Muster in Höhe gegen Vertikalgeschwindigkeit zu einer Spirale aufgewickelt.", "Das Projekt stellt der Spirale zwei feste Fragen: Wird die gemessene Wickelzeit mit dem Bahnradius größer (F1), und wickelt sich auch die zweiarmige Mode auf (F2)?", "Fragen, Statistik und Schwellen werden vor dem DR4-Release eingefroren und dann an Sternen geprüft, die in DR3 keine Radialgeschwindigkeit hatten. Das ist ein Replikations- und Methodentest, keine neue Astrophysik."], "howto": ["Von oben nach unten: Daten, Pendelgrößen, eine gemeinsame Statistik, dann die zwei Fragen F1 und F2 mit ihrer Kalibrierung, danach Registrierung, Generalprobe und DR4-Test.", "Die rechte Spalte fasst die eingefrorenen früheren Spuren zusammen. Sie sind abgeschlossen und laufen nicht weiter; ihre wichtigste Lehre (keine Signifikanz ohne kalibrierte Null) steckt in der Kalibrierung.", "Gestrichelte Kästen sind noch zu tun. Kästen mit dicker Linie sind Zwischenergebnisse auf DR3-Hälfte A, der Suchmenge; sie sind keine Bestätigung.", "Die Zahl vor jedem Kasten verweist auf die Erklärung auf den folgenden Seiten.", "Der rot umrandete Kasten mit dem Schild „Hier arbeite ich gerade“ zeigt, woran gerade gearbeitet wird; er wird bei jedem Arbeitsschritt nachgeführt."], "tracks": {"S": {"name": "Gemeinsam", "short": "gemeinsam", "title": "Gemeinsamer Weg"}, "A": {"name": "F1 · Wickelzeit gegen Radius", "short": "F1", "title": "Frage F1: Wickelzeit gegen Radius (m = 1)"}, "W": {"name": "F2 · zweiarmige Mode", "short": "F2", "title": "Frage F2: Wickelt die zweiarmige Mode? (m = 2)"}, "L": {"name": "Kalibrierung", "short": "Kalibrierung", "title": "Kalibrierung: Auswahl, Mocks, Power"}, "H": {"name": "Eingefroren", "short": "eingefroren", "title": "Eingefrorene Spuren (abgeschlossen)"}}, "rows": [{"r": 1, "label": "Daten"}, {"r": 2, "label": "Pendeln"}, {"r": 3, "label": "Statistik"}, {"r": 4, "label": "Frage"}, {"r": 5, "label": "Null"}, {"r": 6, "label": "Hälfte A"}, {"r": 7, "label": "Probe"}, {"r": 8, "label": "Einfrieren"}, {"r": 9, "label": "DR4"}, {"r": 10, "label": "Ergebnis"}], "nodes": [{"id": "gaia", "row": 1, "col": 1, "span": 3, "track": "S", "state": "basis", "title": "Gaia DR3 · Sterne mit Radialgeschwindigkeit im Zylinder um die Sonne", "sub": "r_cyl ≤ 1 kpc, |z| ≤ 1,5 kpc · nach source_id-Hash in Hälfte A (Suche) und B (Generalprobe) geteilt", "why": "Für die Spirale braucht man Höhe z und Vertikalgeschwindigkeit v_z jedes Sterns, also das volle 6D-Bild. Das gibt es nur für Sterne, deren Radialgeschwindigkeit Gaia gemessen hat. Ein Zylinder statt einer Kugel um die Sonne ist Pflicht: Eine Kugel reicht wegen z_sun ≈ 21 pc nach oben und unten verschieden tief und erzeugt eine falsche Oben-unten-Asymmetrie.", "how": "Schnitte: Parallaxe mindestens 10-mal größer als ihr Fehler, RUWE < 1,4, Fehler der Radialgeschwindigkeit ≤ 5 km/s, Entfernung als 1/Parallaxe. Die Sterne werden per Hash ihrer Gaia-Kennung mit festem Seed in zwei Hälften geteilt. In Hälfte A wird entwickelt und gesucht. Hälfte B wird genau einmal, am 29.11., mit der eingefrorenen Pipeline ausgewertet."}, {"id": "aa", "row": 2, "col": 1, "span": 3, "track": "S", "state": "basis", "img": "toy_phase_mixing", "title": "Pendelgrößen J_z, θ_z, Ω_z", "sub": "vertikale Näherung im McMillan17-Potenzial · sortiert nach Drehimpuls L_z", "why": "Jeder Stern pendelt durch die Mittelebene. Statt Höhe und Geschwindigkeit beschreibt man das Pendeln durch seine Amplitude (Wirkung J_z), seine Phase (Winkel θ_z) und seine Frequenz Ω_z. Eine aufgewickelte Spirale heißt dann einfach: Die Phase hängt von der Frequenz ab. Das Spielzeugbild zeigt, wie ein Stoß im Phasenraum sichtbar bleibt, während er sich in der Höhe allein wegmittelt.", "how": "J_z, θ_z und Ω_z werden im eindimensionalen Vertikalpotenzial Φ(R, z) − Φ(R, 0) am momentanen Radius berechnet (Skript 46). Das ist eine Näherung; Staeckel-Wirkungen sind eine spätere Systematik-Prüfung, weil die galpy-C-Erweiterung hier nicht lädt. Nach L_z wird sortiert, weil Sterne mit verschiedenem Drehimpuls auf verschiedenen Radien kreisen und verschieden schnell pendeln."}, {"id": "zm", "row": 3, "col": 1, "span": 3, "track": "S", "state": "done", "img": "47_spiral_stat_A_V0", "title": "Wickelstatistik Z_m(t)", "sub": "jeden Stern um die Zeit t zurückdrehen · echtes Wickeln bricht die Zeitsymmetrie", "why": "Man braucht eine Zahl, die misst, wie gut sich die Sterne zu einer Spirale ordnen, ohne ein Spiralmodell anzupassen.", "how": "Z_m(t) = (2/N)·|Σ exp[i·m·(θ_z − Ω_z·t)]|² auf t = −1500 … +1500 Myr. Eine Spirale, die sich seit t_w aufwickelt, gibt ein Maximum bei t = t_w. Zentral: Ein Muster, dessen Phase nicht von Ω_z abhängt (stationäres Muster, Auswahleffekt, falsches z_sun), ergibt ein Z_m(t), das in t exakt gerade ist. Nur echtes Wickeln erzeugt einen ungeraden Anteil Z_m(t) − Z_m(−t). Der Bereich t < 0 ist damit eine eingebaute Kontrolle. Bild: Hälfte A, je L_z-Ring."}, {"id": "qF1", "row": 4, "col": 1, "track": "A", "state": "basis", "title": "Steigt die Wickelzeit mit dem Radius?", "sub": "Steigung b von t̂ gegen R_g* über 12 L_z-Ringe, 7–10 kpc", "why": "Mehrere DR3-Arbeiten finden, dass die gemessene Wickelzeit nach außen größer wird (etwa +100 bis +225 Myr/kpc). F1 fragt, ob sich diese Richtung an neuen Sternen wiederholt. Ein Ja ist eine Replikation. Es sagt nicht, ob es ein oder mehrere Stöße waren: Die Selbstgravitation der Scheibe verzögert das Aufwickeln radiusabhängig, deshalb ist t_wind ein verzerrter kinematischer Schätzer und kein Ereignisdatum.", "how": "Je Ring: t̂ = Maximum des ungeraden Anteils von Z_1 auf 100–1500 Myr. Ring gültig bei genug Sternen und einem Signal über dem 99-%-Quantil der Mocks. b = gewichtete Regression von t̂ gegen die Ringmitte (Gewicht = Sternzahl); Theil-Sen als Gegenprobe. Kleinster interessierender Effekt: 50 Myr/kpc."}, {"id": "qF2", "row": 4, "col": 2, "track": "W", "state": "basis", "title": "Wickelt die zweiarmige Mode?", "sub": "ein festes Fenster L_z 1350–1550 kpc km/s · ΔZ₂", "why": "Neben der einarmigen Spirale gibt es lokal eine zweiarmige Mode (m = 2). Eine Arbeit sagt, sie rotiert wie die einarmige, ein Theoriepapier sagt, sie ist stationär. Einen direkten Test haben wir in der Literatur nicht gefunden. Das Fenster stammt aus der Literatur, nicht aus eigener Datensichtung.", "how": "ΔZ₂ = maximaler ungerader Anteil von Z_2(t). Stationär (auch ein reines Auswahlmuster) heißt ΔZ₂ ≈ 0; Wickeln heißt ΔZ₂ > 0. F1 und F2 nutzen verschiedene Sterne."}, {"id": "selmap", "row": 4, "col": 3, "track": "L", "state": "done", "title": "Auswahlkarte C", "sub": "Anteil der Sterne mit RV je Himmelspixel und G-Bin", "why": "Gaia misst Radialgeschwindigkeiten nicht für alle Sterne gleich: Der Anteil hängt von Helligkeit und Himmelsrichtung ab. Eine solche Auswahl kann Muster in (z, v_z) erzeugen. Die Mocks müssen dieselbe Auswahl erleiden wie die Daten, sonst kalibrieren sie die falsche Null.", "how": "Zählung im Gaia-Archiv je HEALPix-Pixel (Stufe 5) und 0,5-mag-G-Bin: alle Sterne gegen Sterne mit RV und denselben Qualitätsschnitten (Skripte 48, 49). Dünn besetzte Zellen nehmen den Wert des Elternpixels. Stand 20.11.: fertig, alle 12 288 Pixel gezählt. Auffällig: Mit dieser Karte sagen die Mocks etwa doppelt so viel zweiarmiges Muster in der Mittelebene voraus, wie die Daten zeigen (0,315 gegen 0,148, gleiche Phase). Die Ursache ist offen (z. B. Extinktion längs z, farbabhängige RVS-Grenze)."}, {"id": "mocks", "row": 5, "col": 3, "track": "L", "state": "done", "img": "50_mocks_A_V0", "title": "Mock-Sterne", "sub": "phasengemischt (Null H0) und mit eingesetzter Spirale (Power)", "why": "Ohne kalibrierte Null ist keine Zahl ein Beleg. Die Mocks zeigen, welche Werte die Statistik ohne Spirale annimmt und wie oft eine echte Spirale gefunden würde.", "how": "Die echten Sterne behalten J_z, Ω_z und L_z; nur die Phase θ_z wird neu gewürfelt (H0), anschließend wird die Auswahlkarte C angewendet und dieselbe Pipeline läuft. Für die Power wird eine Spirale bekannter Wickelzeit eingesetzt. 1000 Mocks je Ring und Fenster, 200 je Power-Wert. Skript 50; das Bild zeigt den Volllauf auf Hälfte A mit echter Auswahlkarte."}, {"id": "nullF1", "row": 5, "col": 1, "track": "A", "state": "done", "title": "Zwei Nullen für F1", "sub": "H0-Mocks und Permutation der Ringe · p_F1 = max(p_H0, p_perm)", "why": "Die H0-Mocks verwerfen nur „eine einzige Wickelzeit für alle Ringe“. Sie sagen nicht, ob t̂ mit dem Radius wächst oder nur von Ring zu Ring streut. Deshalb gibt es seit v0.9.2 eine zweite Null.", "how": "Die t̂ werden über die gültigen Ringe vertauscht, Ringmitten und Gewichte bleiben fest (10⁵ Permutationen). F1 zählt nur als signifikant, wenn beide Nullen verworfen werden. Diese Regel wurde nach Ansicht von Hälfte A eingeführt und ist so gekennzeichnet; sie macht ein Ja nur schwerer."}, {"id": "nullF2", "row": 5, "col": 2, "track": "W", "state": "done", "title": "Null für F2", "sub": "H0-Mocks: ein stationäres Muster gibt ΔZ₂ ≈ 0", "why": "Wenn die zweiarmige Mode stationär ist oder nur aus der Auswahl kommt, darf ΔZ₂ nicht größer sein als in Mocks ohne Wickeln.", "how": "p = Rang des gemessenen ΔZ₂ unter den H0-Mocks; der kleinste mögliche Wert ist 1/(n+1). F1 und F2 bilden eine Familie mit Holm-Korrektur (Schwellen 0,025, dann 0,05)."}, {"id": "power", "row": 6, "col": 3, "track": "L", "state": "done", "title": "Power", "sub": "F1: b = 50 und 100 Myr/kpc → 1,00 · F2: 1,00 bei 50 Myr, 0,01 bei 200 und 400 Myr", "why": "Ein Nein ist nur informativ, wenn der Test ein Ja hätte finden können. Deshalb wird vorher gemessen, wie oft eingesetzte Spiralen erkannt werden.", "how": "Volllauf auf Hälfte A mit echter Auswahlkarte, 200 Mocks je Wert, Schwelle 0,025. F1: Die Power-Mocks enthalten die zusätzliche Streuung zwischen den Ringen nicht, die Werte sind Obergrenzen; über b ≈ 120 Myr/kpc ist der Test nicht definiert (negatives Alter im innersten Ring). F2: Eine früh eingesetzte Mode (50 Myr) wird immer gefunden; eine späte, kleine Mode (200 oder 400 Myr) verschwindet unter dem stationären Muster. Für späte Moden ist F2 also blind, nicht negativ. Die Nein-Regel hängt deshalb nur an 50 Myr."}, {"id": "aF1", "row": 6, "col": 1, "track": "A", "state": "result", "title": "Hälfte A: b ≈ 98 Myr/kpc", "sub": "Suchmenge, echte Auswahlkarte · Theil-Sen 49 · über allen 1000 Kontrollen", "why": "Hälfte A dient der Entwicklung. Ihr Ergebnis ist keine Bestätigung: Es stammt aus denselben DR3-Sternen wie die Literatur, und die Regeln wurden teils nach Ansicht dieser Daten geschrieben.", "how": "Volllauf: gewichtete Steigung 97,6 Myr/kpc, Theil-Sen 49,3 Myr/kpc. Der Faktor 2 zeigt, wie stark einzelne Ringe ziehen: Die vier äußeren, kleinen Ringe liegen unter der Geraden. p_H0 = 0,001 ist der Boden bei 1000 Mocks, der Wert liegt also über allen 1000 Kontrollen; p_perm = 2·10⁻⁵ (10⁵ Permutationen). Das ist eine Reproduktion der Literaturrichtung, nicht mehr."}, {"id": "aF2", "row": 6, "col": 2, "track": "W", "state": "result", "title": "Hälfte A: ΔZ₂ über allen Mocks", "sub": "Suchmenge, echte Auswahlkarte · t̂₂ ≈ 50 Myr · Tor neu gegen Rauschen", "why": "Auf Hälfte A ist der ungerade Anteil der m = 2-Statistik größer als in allen H0-Mocks, auch mit echter Auswahlkarte und einem kalibrierten stationären Term. Das sieht nach Wickeln aus; auf der Suchmenge ist es aber nur ein Hinweis.", "how": "ΔZ₂ = 1207 gegen 181 ± 122 in 1000 H0-Mocks; p = 0,001 ist der Boden, der Wert liegt über allen 1000 Kontrollen. Das alte Tor (m = 2 stärker als der Auswahlabdruck allein) war mit echter Karte unpassierbar, weil die Karte mehr m = 2 vorhersagt, als die Daten zeigen. Seit v0.9.4 (geändert nach Ansicht von Hälfte A) prüft das Tor nur noch gegen Rauschen; bei 266 000 Sternen ist es damit fast trivial. Gegen den Auswahlabdruck schützt allein ΔZ₂ gegen H0."}, {"id": "prereg", "row": 8, "col": 1, "span": 3, "track": "S", "state": "next", "title": "Vorab-Registrierung einfrieren · 1.12., 18:00", "sub": "v0.9.11 steht · Abschnitt 9 vollständig · DR4-Datenmodell-Entwurf eingearbeitet (5p/6p-Filter, Spaltennamen) · Export-Skript geprüft · offen: öffentlicher Name, Push durch Projektleitung", "why": "Wer erst schaut und dann Fenster und Schwellen setzt, findet fast immer etwas. Erst eine öffentlich datierte Festlegung vor dem Release macht den DR4-Test zu einem echten Test.", "how": "docs/dr4_preregistration.md: Fragen, Statistik, Nullen, Holm-Familie, Power-Bedingung, Datenschnitte. Der eingefrorene Commit bekommt das Tag prereg-dr4-v1.0 und wird vor dem 2.12. öffentlich gepusht. Danach sind nur Spalten-Zuordnung und dokumentierte Bugfixes erlaubt; alles andere ist explorativ."}, {"id": "hardening", "row": 7, "col": 4, "track": "S", "state": "next", "title": "DR4-Pfad trocken getestet und gehärtet", "sub": "Probelauf mit Fake-Release · keine stillen Ausfälle · Caches mit Fingerabdruck · Runbook", "why": "Am 2.12. bleibt keine Zeit, Fehler im Einlesen, in der Auswahlkarte oder in den Caches zu suchen. Ein Fehler, der still falsche Sterne oder alte Zwischenergebnisse durchlässt, würde den registrierten Test verfälschen, ohne dass es auffällt. Deshalb wird der ganze Weg vorher auf einem künstlichen Release durchgespielt.", "how": "Release-agnostischer Einlesepfad (52) mit Neustern-Markierung: Ein Stern zählt nur als neu, wenn weder seine eigene Kennung noch ein Zuordnungspartner in der DR3-RV-Liste steht, und 45 bricht ab, wenn die Zuordnung für einen Stern gar nicht abgefragt wurde. Auswahlkarte (48/49) mit Zählern für Neusterne, Tabelle und Dienst aus der Config. Mock-Cache von 50 mit Fingerabdruck über Daten, Auswahlkarte, Mock-Zahl und Config; Vertikaltabellen an Potential und Gitter gebunden; --half ohne Default außerhalb von DR3. Ablauf am Release-Tag in docs/dr4_runbook.md. Getestet mit Fake-Config und synthetischen Tabellen, nie mit Hälfte B."}, {"id": "probe", "row": 7, "col": 1, "span": 3, "track": "S", "state": "next", "title": "Generalprobe auf DR3-Hälfte B · 29.11.", "sub": "eine Auswertung mit der fertigen Pipeline, echte Auswahlkarte", "why": "Bugs sollen vor dem Einfrieren auffallen, nicht an den DR4-Daten. Was die Probe aufdeckt, wird bis zum 1.12. behoben und dokumentiert.", "how": "Hälfte B wird genau einmal ausgewertet. Das Ergebnis wird als „DR3-Generalprobe, gleiche Sterne wie die Literatur“ berichtet und ist keine unabhängige Bestätigung."}, {"id": "dr4", "row": 9, "col": 1, "span": 3, "track": "S", "state": "next", "title": "DR4 · 2.12.: Test an den Neusternen", "sub": "Sterne mit Radialgeschwindigkeit in DR4, aber nicht in DR3 · Auswertung 12.–14.12.", "why": "Diese Sterne hat noch keine Spiralanalyse gesehen. Sie sind unabhängig von den DR3-Messungen, aber keine Zufallshälfte: lichtschwächer, mit größeren RV-Fehlern und eigener Auswahl.", "how": "Download mit denselben Schnitten, neue Auswahlkarte, eingefrorene Pipeline. Reichen die Sterne nicht für die Power-Bedingung, lautet das Ergebnis „nicht entscheidbar“ und wird genau so berichtet."}, {"id": "out", "row": 10, "col": 1, "span": 3, "track": "S", "state": "result", "title": "Einseitiger Bericht · 19.–21.12.", "sub": "Ja = Replikation; Nein und „nicht entscheidbar“ werden genauso berichtet", "why": "Ziel ist ein kurzer, ehrlicher Bericht: was vorher festgelegt war, was herauskam, was es bedeutet und was nicht.", "how": "Mit hoher Wahrscheinlichkeit erscheinen kurz nach DR4 Arbeiten etablierter Gruppen zum selben Thema. Der Wert dieses Projekts liegt im Verfahren (Registrierung vor dem Release, Test an Neusternen), nicht in einer Priorität."}, {"id": "nottested", "row": 10, "col": 4, "track": "S", "state": "basis", "title": "Was hier nicht behauptet wird", "sub": "kein Stoßdatum, keine Scheibenmasse, nicht „ein oder viele Stöße“", "why": "Die Wickelzeit im festen Potenzial ist wegen der Selbstgravitation der Scheibe kein Datum des Stoßes. Ob sie konstant ist oder steigt, unterscheidet nicht zwischen einem und mehreren Ereignissen.", "how": "Ein Selbstgravitationsmodell wird nicht gebaut; die Scheibenmasse wird nicht bestimmt. Frühere Formulierungen wie „Zeit des Stoßes und Masse der Scheibe“ sind im Behauptungsbuch als widerlegt geführt."}, {"id": "frozenGroups", "row": 1, "col": 4, "track": "H", "state": "done", "img": "43_step26_summary", "title": "Bewegungsgruppen, lokal und weit", "sub": "Reproduktion: Hercules, Sirius, Hyaden, Plejaden", "why": "Diese Spur hat geprüft, ob die Methoden bekannte Strukturen wiederfinden. Das tun sie; Neues hat sie nicht gefunden.", "how": "Die vier klassischen Gruppen liegen im Wavelet über allen ~30 Kontrollfenstern gleicher Sterndichte (lokal und im weiten L_z-Raum). Das Wavelet erkennt Gruppen ab 12–18 % der lokalen Sternzahl, der Misch-Test erst ab 36–80 % (methodisch). AF06/g1 ist nach Mehrfachtest kein Hinweis (p = 0,07 als einer von 48 Tests). Die Arcturus-Obergrenze ist nicht informativ. Eingefroren am 16.11."}, {"id": "frozenHalo", "row": 2, "col": 4, "track": "H", "state": "done", "title": "Halo-Trümmer", "sub": "GES-Kinematik reproduziert · α-Armut war ein Kalibrierartefakt", "why": "Diese Spur hat bekannte Verschmelzungsreste (Gaia-Enceladus, Helmi-Ströme, Sequoia/Thamnos) über ihre Bahnen ausgewählt.", "how": "Gaia-Enceladus: Anisotropie β ≈ 0,84 (Literatur 0,86; Hinweis, die Auswahl baut β teilweise ein). Die scheinbare α-Armut verschwand nach der DPAC-Kalibrierung. Helmi-α bleibt bei 10–13 Sternen offen. Für metallarme Sterne braucht es APOGEE oder GALAH. Eingefroren am 16.11."}, {"id": "lessons", "row": 3, "col": 4, "track": "H", "state": "done", "title": "Lehre: erst die Null, dann die Zahl", "sub": "8σ (AF06) und 32σ (Hercules) zurückgenommen", "why": "Die eingefrorenen Spuren haben zwei Fehler gezeigt, die jetzt die Phasenspirale schützen.", "how": "Erstens: Rohe Poisson- oder Wavelet-„σ“ sind keine Signifikanz; erst der Vergleich mit Kontrollen oder Mocks ist eine. Zweitens: Fenster, die nach Sichtung der Daten festgelegt werden, sind nicht vorab registriert. Beides ist in die Mocks und die Registrierung eingeflossen."}], "edges": [["gaia", "aa", "flow"], ["aa", "zm", "flow"], ["zm", "qF1", "flow"], ["zm", "qF2", "flow"], ["gaia", "selmap", "data", "Archivzählung"], ["selmap", "mocks", "flow"], ["qF1", "nullF1", "flow"], ["qF2", "nullF2", "flow"], ["mocks", "nullF2", "cross", "H0 für F1 und F2"], ["mocks", "power", "flow"], ["nullF1", "aF1", "flow"], ["nullF2", "aF2", "flow"], ["aF1", "probe", "flow"], ["aF2", "probe", "flow"], ["power", "probe", "flow"], ["hardening", "probe", "flow"], ["probe", "prereg", "flow"], ["prereg", "dr4", "flow"], ["dr4", "out", "flow"], ["frozenGroups", "frozenHalo", "flow"], ["frozenHalo", "lessons", "flow"], ["lessons", "selmap", "cross", "kalibrierte Null"]], "tour": ["gaia", "aa", "zm", "qF1", "nullF1", "aF1", "qF2", "nullF2", "aF2", "selmap", "mocks", "power", "hardening", "probe", "prereg", "dr4", "out", "nottested", "frozenGroups", "frozenHalo", "lessons"], "questions": ["Power-Mocks: Die Streuung von t̂ zwischen den Ringen (≈ 58 Myr auf Hälfte A) fehlt in den eingesetzten Spiralen. Wie baut man sie realistisch ein, ohne die Daten der Suchmenge in die Power zu kopieren?", "F1 bei steilem Anstieg: Für b = 225 Myr/kpc fällt die Power auf 0, weil die eingesetzten Zeiten an die Fenstergrenze stoßen. Sollte das Bezugsalter aus der Literatur (≈ 480 Myr bei 8,5 kpc) statt aus den eigenen Daten kommen?", "F2: Auf Hälfte A ist die zweiarmige Mode bei t = 0 kräftig (A₂ ≈ 0,15) und ΔZ₂ groß. Wie stark kann eine J_z-abhängige Auswahl einen ungeraden Anteil vortäuschen, und reicht die empirische Auswahlkarte, um das auszuschließen?", "Neusterne: Wie viele DR4-Sterne ohne DR3-Radialgeschwindigkeit überleben σ_RV ≤ 5 km/s im 1-kpc-Zylinder? Gibt es eine offizielle Prognose der DR4-RVS-Grenzhelligkeit?", "Systematik: Wie groß ist der Unterschied zwischen vertikaler Näherung und Staeckel-Wirkungen für t̂ in den äußeren Ringen?"]};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;" }[c]));
+const byId = Object.fromEntries(D.nodes.map(n => [n.id, n]));
+const STATE = { basis: "", done: "", next: "nächster Schritt", result: "Ergebnis" };
+const COLS = ["A", "W", "L", "H"];
+
+$("title").textContent = D.title; document.title = D.title; $("subtitle").textContent = D.subtitle; $("date").textContent = "Projektüberblick · " + D.date;
+D.idea.forEach(s => { const li = document.createElement("li"); li.textContent = s; $("idea").appendChild(li); });
+D.questions.forEach(s => { const li = document.createElement("li"); li.textContent = s; $("questions").appendChild(li); });
+D.howto.forEach(s => { const li = document.createElement("li"); li.textContent = s; $("howto").appendChild(li); });
+COLS.forEach(c => { const s = document.createElement("span"); s.innerHTML = `<i class="tk" style="background:var(--t${c})"></i>${esc(D.tracks[c].name)}`; $("tracklegend").appendChild(s); });
+
+/* grid */
+const grid = $("grid");
+D.rows.forEach(r => {
+  const l = document.createElement("div"); l.className = "rowlbl"; l.textContent = r.label;
+  l.style.gridRow = r.r; l.style.gridColumn = "1"; grid.appendChild(l);
+});
+const nodeEls = {};
+D.nodes.forEach(n => {
+  const b = document.createElement("button"); b.type = "button";
+  b.className = `node ${n.track} ${n.state}`; b.id = "n-" + n.id;
+  b.style.gridRow = n.row; b.style.gridColumn = `${n.col + 1} / span ${n.span || 1}`;
+  const no = D.tour.indexOf(n.id) + 1;
+  b.innerHTML = (STATE[n.state] ? `<span class="badge">${STATE[n.state]}</span>` : "") + `<span class="t"><span class="no">${no}</span>${esc(n.title)}</span><span class="s">${esc(n.sub)}</span>`;
+  if (D.now && D.now.node === n.id) { b.classList.add("now"); b.insertAdjacentHTML("beforeend", `<span class="nowtag">▶ ${esc(D.now.label)}</span>`); }
+  b.addEventListener("click", () => open(n.id));
+  grid.appendChild(b); nodeEls[n.id] = b;
+});
+// the first node of each track carries the track name
+D.nodes.filter(n => n.row === 4).forEach(n => {
+  const tag = document.createElement("span"); tag.className = "badge"; tag.style.right = "auto"; tag.style.left = "10px";
+  tag.textContent = D.tracks[n.track].name; nodeEls[n.id].prepend(tag);
+});
+
+if (D.now && byId[D.now.node]) {
+  $("nowbar").hidden = false; $("nowlegend").hidden = false;
+  $("now-lbl").textContent = D.now.label; $("now-txt").textContent = D.now.text; $("now-upd").textContent = "aktualisiert " + D.now.updated;
+  $("nowbar").addEventListener("click", () => open(D.now.node));
+}
+
+/* edge routing */
+const svg = $("edges"), chart = $("chart");
+function rectOf(id) {
+  const c = chart.getBoundingClientRect(), r = nodeEls[id].getBoundingClientRect();
+  const x = r.left - c.left, y = r.top - c.top;
+  return { l: x, r: x + r.width, t: y, b: y + r.height, cx: x + r.width / 2, cy: y + r.height / 2 };
+}
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+function route(e) {
+  const [s, t, type] = e, S = rectOf(s), T = rectOf(t), ns = byId[s], nt = byId[t];
+  const M = 18;
+  if (ns.row === nt.row) {
+    const left = T.cx < S.cx;
+    const sx = left ? S.l : S.r, tx = left ? T.r : T.l, y = Math.min(S.t, T.t) - 16;
+    return { d: `M${sx},${S.cy} C${(sx + tx) / 2},${S.cy} ${(sx + tx) / 2},${T.cy} ${tx},${T.cy}`, mx: (sx + tx) / 2, my: y };
+  }
+  if (type === "data" && nt.row - ns.row > 1) {
+    const cw = chart.getBoundingClientRect().width, xg = cw - 12;
+    const y1 = S.b + 22, y2 = T.t - 22, tx = T.r - 40;
+    return { d: `M${S.cx},${S.b} V${y1} H${xg} V${y2} H${tx} V${T.t}`, mx: xg, my: (y1 + y2) / 2, vlabel: true };
+  }
+  const down = nt.row > ns.row;
+  const sy = down ? S.b : S.t, ty = down ? T.t : T.b;
+  const lo = Math.max(S.l, T.l) + M, hi = Math.min(S.r, T.r) - M;
+  let sx, tx;
+  if (lo <= hi) { const narrow = (S.r - S.l) <= (T.r - T.l) ? S : T; sx = tx = clamp(narrow.cx, lo, hi); }
+  else { sx = clamp(T.cx, S.l + M, S.r - M); tx = clamp(S.cx, T.l + M, T.r - M); }
+  const k = Math.min(Math.abs(ty - sy) / 2, 60) * (down ? 1 : -1);
+  return { d: `M${sx},${sy} C${sx},${sy + k} ${tx},${ty - k} ${tx},${ty}`, mx: (sx + tx) / 2, my: (sy + ty) / 2 };
+}
+function draw() {
+  const c = chart.getBoundingClientRect();
+  svg.setAttribute("viewBox", `0 0 ${c.width} ${c.height}`);
+  let html = `<defs>${["flow", "cross", "data"].map(k => `<marker id="m-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--${k})"/></marker>`).join("")}</defs>`;
+  const labels = [];
+  D.edges.forEach((e, i) => {
+    const r = route(e), type = e[2];
+    html += `<path class="e-${type}" data-e="${e[0]}|${e[1]}" d="${r.d}" marker-end="url(#m-${type})"/>`;
+    if (e[3]) labels.push({ ...r, text: e[3], type });
+  });
+  labels.forEach(L => {
+    const w = L.text.length * 6.4 + 12;
+    const x = L.vlabel ? L.mx - w - 6 : L.mx - w / 2, y = L.my - 10;
+    html += `<g class="e-lbl ${L.type}"><rect x="${x}" y="${y}" width="${w}" height="20" rx="10"/><text x="${x + w / 2}" y="${y + 14}" text-anchor="middle">${esc(L.text)}</text></g>`;
+  });
+  svg.innerHTML = html;
+  if (current) highlight(current);
+}
+new ResizeObserver(draw).observe(chart);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(draw);
+
+/* detail panel + tour */
+let current = null;
+function highlight(id) {
+  document.querySelectorAll(".node.active").forEach(n => n.classList.remove("active"));
+  svg.querySelectorAll("path.hl").forEach(p => p.classList.remove("hl"));
+  if (!id) return;
+  nodeEls[id].classList.add("active");
+  svg.querySelectorAll("path[data-e]").forEach(p => { const [a, b] = p.dataset.e.split("|"); if (a === id || b === id) p.classList.add("hl"); });
+}
+function linkBtns(list) {
+  return list.map(([id, lbl]) => `<button type="button" data-go="${id}">${lbl ? `<em>${esc(lbl)}:</em> ` : ""}${esc(byId[id].title)}</button>`).join("");
+}
+function open(id) {
+  const n = byId[id]; current = id;
+  const tr = D.tracks[n.track];
+  $("drawer").style.setProperty("--tc", `var(--t${n.track})`);
+  $("d-meta").textContent = (n.track === "S" ? "Gemeinsamer Schritt" : "Spur · " + tr.name) + (STATE[n.state] ? " · " + STATE[n.state] : "") + (D.now && D.now.node === n.id ? " · " + D.now.label : "");
+  $("d-title").textContent = n.title; $("d-sub").textContent = n.sub;
+  const from = D.edges.filter(e => e[1] === id).map(e => [e[0], e[2] === "flow" ? "" : e[3]]);
+  const to = D.edges.filter(e => e[0] === id).map(e => [e[1], e[2] === "flow" ? "" : e[3]]);
+  let h = "";
+  if (n.img) h += `<button type="button" class="zoomable" data-zoom="${n.img}" aria-label="Graph vergrößern" style="all:unset;cursor:zoom-in;display:block;position:relative"><img src="img/${n.img}.jpg" alt="${esc(n.title)}" loading="lazy"><span class="hint">Vergrößern</span></button>`;
+  h += `<div class="d-sec"><h3>Warum dieser Schritt?</h3><p>${esc(n.why)}</p></div>`;
+  h += `<div class="d-sec"><h3>Was genau passiert</h3><p>${esc(n.how)}</p></div>`;
+  if (from.length) h += `<div class="d-sec"><h3>Kommt von</h3><div class="links">${linkBtns(from)}</div></div>`;
+  if (to.length) h += `<div class="d-sec"><h3>Führt zu</h3><div class="links">${linkBtns(to)}</div></div>`;
+  $("d-body").innerHTML = h; $("d-body").scrollTop = 0;
+  $("d-body").querySelectorAll("[data-go]").forEach(b => b.addEventListener("click", () => open(b.dataset.go)));
+  $("d-body").querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => lbOpen(b.dataset.zoom, n.title)));
+  const i = D.tour.indexOf(id);
+  $("d-pos").textContent = i >= 0 ? `Schritt ${i + 1} von ${D.tour.length}` : "";
+  $("d-prev").disabled = i <= 0; $("d-next").disabled = i < 0 || i >= D.tour.length - 1;
+  const wasHidden = $("drawer").hidden;
+  $("drawer").hidden = false;
+  highlight(id);
+  nodeEls[id].scrollIntoView({ block: "nearest", inline: "center", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (wasHidden) $("d-close").focus({ preventScroll: true });
+  if (location.hash !== "#" + id) history.replaceState(null, "", "#" + id);
+}
+function close() { $("drawer").hidden = true; const id = current; current = null; highlight(null); if (location.hash) history.replaceState(null, "", location.pathname + location.search); if (id) nodeEls[id].focus({ preventScroll: true }); }
+function step(d) { const i = D.tour.indexOf(current); const j = i + d; if (j >= 0 && j < D.tour.length) open(D.tour[j]); }
+$("d-close").addEventListener("click", close);
+$("d-prev").addEventListener("click", () => step(-1));
+$("d-next").addEventListener("click", () => step(1));
+$("tour").addEventListener("click", () => open(D.tour[0]));
+/* zoomable image viewer */
+const lb = $("lb"), view = $("lb-view"), lbImg = $("lb-img");
+let scale = 1, fitScale = 1, lbReturn = null;
+function setScale(s, cx, cy) {
+  const r = view.getBoundingClientRect();
+  cx = cx ?? r.width / 2; cy = cy ?? r.height / 2;
+  const px = (view.scrollLeft + cx) / (lbImg.width || 1), py = (view.scrollTop + cy) / (lbImg.height || 1);
+  scale = Math.max(fitScale * 0.5, Math.min(4, s));
+  lbImg.style.width = Math.round(lbImg.naturalWidth * scale) + "px";
+  lbImg.style.height = Math.round(lbImg.naturalHeight * scale) + "px";
+  lbImg.style.marginTop = Math.max(0, (r.height - lbImg.naturalHeight * scale) / 2) + "px";
+  view.scrollLeft = px * lbImg.naturalWidth * scale - cx;
+  view.scrollTop = py * lbImg.naturalHeight * scale - cy;
+}
+function fit() {
+  const r = view.getBoundingClientRect();
+  fitScale = Math.min(r.width / lbImg.naturalWidth, r.height / lbImg.naturalHeight, 1);
+  setScale(fitScale);
+}
+function lbOpen(name, title) {
+  lbReturn = document.activeElement;
+  $("lb-cap").textContent = title + " · Mausrad oder Zwei-Finger zum Zoomen, ziehen zum Verschieben";
+  lb.hidden = false;
+  lbImg.onload = fit;
+  lbImg.src = `img/${name}.jpg`;
+  if (lbImg.complete && lbImg.naturalWidth) fit();
+  $("lb-close").focus({ preventScroll: true });
+}
+function lbClose() { lb.hidden = true; if (lbReturn) lbReturn.focus({ preventScroll: true }); }
+$("lb-close").addEventListener("click", lbClose);
+$("lb-in").addEventListener("click", () => setScale(scale * 1.5));
+$("lb-out").addEventListener("click", () => setScale(scale / 1.5));
+$("lb-fit").addEventListener("click", fit);
+$("lb-one").addEventListener("click", () => setScale(1));
+view.addEventListener("wheel", e => {
+  e.preventDefault();
+  const r = view.getBoundingClientRect();
+  setScale(scale * (e.deltaY < 0 ? 1.15 : 1 / 1.15), e.clientX - r.left, e.clientY - r.top);
+}, { passive: false });
+view.addEventListener("dblclick", e => {
+  const r = view.getBoundingClientRect();
+  setScale(scale < fitScale * 1.5 ? Math.max(1, fitScale * 2.5) : fitScale, e.clientX - r.left, e.clientY - r.top);
+});
+const ptrs = new Map(); let pinch0 = null, drag0 = null;
+view.addEventListener("pointerdown", e => {
+  view.setPointerCapture(e.pointerId); ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (ptrs.size === 1) { drag0 = { x: e.clientX, y: e.clientY, sl: view.scrollLeft, st: view.scrollTop }; view.classList.add("drag"); }
+  if (ptrs.size === 2) { const [a, b] = [...ptrs.values()]; pinch0 = { d: Math.hypot(a.x - b.x, a.y - b.y), s: scale }; drag0 = null; }
+});
+view.addEventListener("pointermove", e => {
+  if (!ptrs.has(e.pointerId)) return;
+  ptrs.set(e.pointerId, { x: e.clientX, y: e.clientY });
+  if (pinch0 && ptrs.size === 2) {
+    const [a, b] = [...ptrs.values()], r = view.getBoundingClientRect();
+    setScale(pinch0.s * Math.hypot(a.x - b.x, a.y - b.y) / pinch0.d, (a.x + b.x) / 2 - r.left, (a.y + b.y) / 2 - r.top);
+  } else if (drag0) {
+    view.scrollLeft = drag0.sl - (e.clientX - drag0.x); view.scrollTop = drag0.st - (e.clientY - drag0.y);
+  }
+});
+const endPtr = e => { ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch0 = null; if (ptrs.size === 0) { drag0 = null; view.classList.remove("drag"); } };
+view.addEventListener("pointerup", endPtr); view.addEventListener("pointercancel", endPtr);
+window.addEventListener("resize", () => { if (!lb.hidden) fit(); });
+
+document.addEventListener("keydown", e => {
+  if (!lb.hidden) { if (e.key === "Escape") lbClose(); else if (e.key === "+" || e.key === "=") setScale(scale * 1.5); else if (e.key === "-") setScale(scale / 1.5); return; }
+  if ($("drawer").hidden) return; if (e.key === "Escape") close(); else if (e.key === "ArrowRight") step(1); else if (e.key === "ArrowLeft") step(-1); });
+function fromHash() { const id = location.hash.slice(1); if (byId[id]) open(id); }
+window.addEventListener("hashchange", fromHash);
+draw(); fromHash();
+</script>

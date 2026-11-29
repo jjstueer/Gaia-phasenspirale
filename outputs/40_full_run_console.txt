@@ -1,0 +1,64 @@
+Pre-registered windows frozen on 2026-11-16 (Lz0, vR0): Hercules (-1589,22), Sirius (-2019,-22), Hyades (-1832,27), Pleiades (-1816,-1), Horn (-1670,-53), HR 1614 (-1507,-28), Arcturus classical (-1056,0), AF06 / Arcturus g1 (-1259,0)
+Wide sample: 8,633,422 stars (7.5 <= R < 8.7 kpc, |z| < 1 kpc, parallax/error > 5), loaded in 3s. Nulls: base 60, per injection 12; shuffle widths 120 km/s kpc (Lz) and 15 km/s (vR); ellipse 65 x 8
+Baseline nulls: 318s (5.30s each)
+Control windows: 314; frac median -0.9%, 5-95% [-21.2, +19.1]%, 99%: +27.2%
+Pre-registered windows (frac vs control floor, empirical p = share of control windows at least as high):
+  Hercules             frac   +8.2%   p_emp 0.087 vs 45 controls of similar density (floor95 +8.2%; vs all controls p 0.216); pure-noise z +58
+  Sirius               frac  +15.5%   p_emp 0.032 vs 30 controls of similar density (floor95 +6.9%; vs all controls p 0.105); pure-noise z +151
+  Hyades               frac  +16.6%   p_emp 0.032 vs 30 controls of similar density (floor95 +6.9%; vs all controls p 0.092); pure-noise z +189
+  Pleiades             frac   +5.4%   p_emp 0.129 vs 30 controls of similar density (floor95 +6.9%; vs all controls p 0.279); pure-noise z +74
+  Horn                 frac  +15.5%   p_emp 0.091 vs 76 controls of similar density (floor95 +16.5%; vs all controls p 0.105); pure-noise z +88
+  HR 1614              frac   -1.2%   p_emp 0.481 vs 80 controls of similar density (floor95 +18.1%; vs all controls p 0.514); pure-noise z -6
+  Arcturus classical   frac   -9.7%   p_emp 0.761 vs 66 controls of similar density (floor95 +24.9%; vs all controls p 0.759); pure-noise z -10
+  AF06 / Arcturus g1   frac   -2.0%   p_emp 0.548 vs 145 controls of similar density (floor95 +20.9%; vs all controls p 0.537); pure-noise z -5
+Injection points: 12 in 3 non-interacting groups; 2 widths x 6 sizes x 3 groups x 12 nulls
+  sigma 4, group 1/3, f=0.05: Hercules +2.0%, Sirius +1.9%, Horn +2.3%, Arcturus classical +2.2%, control (-1460,94) +2.1%, control (-2370,-42) +1.9%, control (-2305,6) +2.1%  [65s]
+  sigma 4, group 1/3, f=0.10: Hercules +4.0%, Sirius +3.6%, Horn +4.6%, Arcturus classical +4.8%, control (-1460,94) +4.5%, control (-2370,-42) +3.4%, control (-2305,6) +4.7%  [66s]
+  sigma 4, group 1/3, f=0.20: Hercules +7.8%, Sirius +6.9%, Horn +9.2%, Arcturus classical +9.4%, control (-1460,94) +8.7%, control (-2370,-42) +6.8%, control (-2305,6) +8.9%  [67s]
+  sigma 4, group 1/3, f=0.30: Hercules +11.3%, Sirius +9.8%, Horn +13.2%, Arcturus classical +13.7%, control (-1460,94) +13.2%, control (-2370,-42) +10.6%, control (-2305,6) +12.9%  [66s]
+  sigma 4, group 1/3, f=0.50: Hercules +17.8%, Sirius +14.9%, Horn +20.9%, Arcturus classical +21.1%, control (-1460,94) +20.9%, control (-2370,-42) +17.2%, control (-2305,6) +21.4%  [69s]
+  sigma 4, group 1/3, f=0.80: Hercules +25.7%, Sirius +21.1%, Horn +31.2%, Arcturus classical +34.1%, control (-1460,94) +32.0%, control (-2370,-42) +26.1%, control (-2305,6) +32.7%  [69s]
+  sigma 4, group 2/3, f=0.05: Hyades +1.7%, HR 1614 +2.3%, control (-1850,-90) +1.7%  [65s]
+  sigma 4, group 2/3, f=0.10: Hyades +3.5%, HR 1614 +4.4%, control (-1850,-90) +3.2%  [65s]
+  sigma 4, group 2/3, f=0.20: Hyades +6.5%, HR 1614 +8.6%, control (-1850,-90) +5.9%  [65s]
+  sigma 4, group 2/3, f=0.30: Hyades +9.4%, HR 1614 +12.6%, control (-1850,-90) +8.5%  [67s]
+  sigma 4, group 2/3, f=0.50: Hyades +14.1%, HR 1614 +19.9%, control (-1850,-90) +13.3%  [68s]
+  sigma 4, group 2/3, f=0.80: Hyades +19.6%, HR 1614 +29.7%, control (-1850,-90) +19.2%  [66s]
+  sigma 4, group 3/3, f=0.05: Pleiades +1.6%, AF06 / Arcturus g1 +1.5%  [63s]
+  sigma 4, group 3/3, f=0.10: Pleiades +3.1%, AF06 / Arcturus g1 +3.3%  [64s]
+  sigma 4, group 3/3, f=0.20: Pleiades +6.0%, AF06 / Arcturus g1 +6.2%  [64s]
+  sigma 4, group 3/3, f=0.30: Pleiades +8.6%, AF06 / Arcturus g1 +9.4%  [64s]
+  sigma 4, group 3/3, f=0.50: Pleiades +13.1%, AF06 / Arcturus g1 +14.1%  [65s]
+  sigma 4, group 3/3, f=0.80: Pleiades +18.5%, AF06 / Arcturus g1 +20.2%  [65s]
+  sigma 8, group 1/3, f=0.05: Hercules +1.8%, Sirius +1.4%, Horn +2.2%, Arcturus classical +1.9%, control (-1460,94) +2.2%, control (-2370,-42) +1.0%, control (-2305,6) +2.4%  [58s]
+  sigma 8, group 1/3, f=0.10: Hercules +3.4%, Sirius +2.8%, Horn +4.4%, Arcturus classical +4.6%, control (-1460,94) +4.4%, control (-2370,-42) +2.6%, control (-2305,6) +4.5%  [57s]
+  sigma 8, group 1/3, f=0.20: Hercules +6.4%, Sirius +5.1%, Horn +8.5%, Arcturus classical +10.3%, control (-1460,94) +8.3%, control (-2370,-42) +4.5%, control (-2305,6) +9.3%  [58s]
+  sigma 8, group 1/3, f=0.30: Hercules +9.1%, Sirius +7.2%, Horn +12.1%, Arcturus classical +13.8%, control (-1460,94) +12.2%, control (-2370,-42) +6.9%, control (-2305,6) +13.5%  [59s]
+  sigma 8, group 1/3, f=0.50: Hercules +13.6%, Sirius +10.6%, Horn +18.5%, Arcturus classical +22.3%, control (-1460,94) +18.4%, control (-2370,-42) +10.3%, control (-2305,6) +21.5%  [61s]
+  sigma 8, group 1/3, f=0.80: Hercules +18.9%, Sirius +14.0%, Horn +26.7%, Arcturus classical +33.5%, control (-1460,94) +27.8%, control (-2370,-42) +15.1%, control (-2305,6) +32.3%  [64s]
+  sigma 8, group 2/3, f=0.05: Hyades +1.3%, HR 1614 +2.1%, control (-1850,-90) +1.3%  [56s]
+  sigma 8, group 2/3, f=0.10: Hyades +2.3%, HR 1614 +4.3%, control (-1850,-90) +2.6%  [55s]
+  sigma 8, group 2/3, f=0.20: Hyades +4.4%, HR 1614 +8.3%, control (-1850,-90) +4.9%  [57s]
+  sigma 8, group 2/3, f=0.30: Hyades +5.9%, HR 1614 +12.2%, control (-1850,-90) +6.8%  [75s]
+  sigma 8, group 2/3, f=0.50: Hyades +8.5%, HR 1614 +18.8%, control (-1850,-90) +10.3%  [69s]
+  sigma 8, group 2/3, f=0.80: Hyades +10.9%, HR 1614 +27.0%, control (-1850,-90) +14.3%  [71s]
+  sigma 8, group 3/3, f=0.05: Pleiades +1.3%, AF06 / Arcturus g1 +1.4%  [62s]
+  sigma 8, group 3/3, f=0.10: Pleiades +2.4%, AF06 / Arcturus g1 +2.9%  [60s]
+  sigma 8, group 3/3, f=0.20: Pleiades +4.4%, AF06 / Arcturus g1 +5.6%  [64s]
+  sigma 8, group 3/3, f=0.30: Pleiades +6.2%, AF06 / Arcturus g1 +7.5%  [58s]
+  sigma 8, group 3/3, f=0.50: Pleiades +9.0%, AF06 / Arcturus g1 +11.5%  [66s]
+  sigma 8, group 3/3, f=0.80: Pleiades +12.0%, AF06 / Arcturus g1 +15.9%  [62s]
+Detection threshold f_det (clump weight inside ellipse / ellipse count): response >= the window's own floor95 from controls of similar density:
+  Hercules                 floor95  +8.2%  sigma4: f_det=0.213 (recovery 38% of injected)  sigma8: f_det=0.268 (recovery 31% of injected)
+  Sirius                   floor95  +6.9%  sigma4: f_det=0.200 (recovery 34% of injected)  sigma8: f_det=0.285 (recovery 25% of injected)
+  Hyades                   floor95  +6.9%  sigma4: f_det=0.213 (recovery 32% of injected)  sigma8: f_det=0.374 (recovery 21% of injected)
+  Pleiades                 floor95  +6.9%  sigma4: f_det=0.234 (recovery 29% of injected)  sigma8: f_det=0.345 (recovery 21% of injected)
+  Horn                     floor95 +16.5%  sigma4: f_det=0.386 (recovery 45% of injected)  sigma8: f_det=0.438 (recovery 41% of injected)
+  HR 1614                  floor95 +18.1%  sigma4: f_det=0.450 (recovery 43% of injected)  sigma8: f_det=0.479 (recovery 41% of injected)
+  Arcturus classical       floor95 +24.9%  sigma4: f_det=0.588 (recovery 45% of injected)  sigma8: f_det=0.569 (recovery 45% of injected)
+  AF06 / Arcturus g1       floor95 +20.9%  sigma4: f_det=>0.8 (recovery 30% of injected)  sigma8: f_det=>0.8 (recovery 26% of injected)
+  control (-1460,94)       floor95 +26.0%  sigma4: f_det=0.637 (recovery 43% of injected)  sigma8: f_det=0.741 (recovery 41% of injected)
+  control (-2370,-42)      floor95 +24.7%  sigma4: f_det=0.754 (recovery 34% of injected)  sigma8: f_det=>0.8 (recovery 22% of injected)
+  control (-2305,6)        floor95 +22.4%  sigma4: f_det=0.527 (recovery 43% of injected)  sigma8: f_det=0.525 (recovery 45% of injected)
+  control (-1850,-90)      floor95 +18.5%  sigma4: f_det=0.762 (recovery 29% of injected)  sigma8: f_det=>0.8 (recovery 24% of injected)
+Total runtime 2617s. Wrote C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\40_injection_recovery_wide.png, C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\40_injection_recovery_wide_full.json

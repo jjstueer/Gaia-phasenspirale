@@ -1,0 +1,483 @@
+[
+  {
+    "TableName": "Table1",
+    "Rows": [
+      {
+        "column_name": "apogee_id"
+      },
+      {
+        "column_name": "target_id"
+      },
+      {
+        "column_name": "apstar_id"
+      },
+      {
+        "column_name": "aspcap_id"
+      },
+      {
+        "column_name": "teff"
+      },
+      {
+        "column_name": "teff_err"
+      },
+      {
+        "column_name": "teff_flag"
+      },
+      {
+        "column_name": "teff_spec"
+      },
+      {
+        "column_name": "logg"
+      },
+      {
+        "column_name": "logg_err"
+      },
+      {
+        "column_name": "logg_flag"
+      },
+      {
+        "column_name": "logg_spec"
+      },
+      {
+        "column_name": "vmicro"
+      },
+      {
+        "column_name": "vmacro"
+      },
+      {
+        "column_name": "vsini"
+      },
+      {
+        "column_name": "m_h"
+      },
+      {
+        "column_name": "m_h_err"
+      },
+      {
+        "column_name": "m_h_flag"
+      },
+      {
+        "column_name": "alpha_m"
+      },
+      {
+        "column_name": "alpha_m_err"
+      },
+      {
+        "column_name": "alpha_m_flag"
+      },
+      {
+        "column_name": "aspcap_chi2"
+      },
+      {
+        "column_name": "aspcap_grid"
+      },
+      {
+        "column_name": "aspcapflag"
+      },
+      {
+        "column_name": "frac_badpix"
+      },
+      {
+        "column_name": "frac_lowsnr"
+      },
+      {
+        "column_name": "frac_sigsky"
+      },
+      {
+        "column_name": "fparam_teff"
+      },
+      {
+        "column_name": "fparam_logg"
+      },
+      {
+        "column_name": "fparam_logvmicro"
+      },
+      {
+        "column_name": "fparam_m_h"
+      },
+      {
+        "column_name": "fparam_c_m"
+      },
+      {
+        "column_name": "fparam_n_m"
+      },
+      {
+        "column_name": "fparam_alpha_m"
+      },
+      {
+        "column_name": "param_c_m"
+      },
+      {
+        "column_name": "param_c_m_flag"
+      },
+      {
+        "column_name": "param_n_m"
+      },
+      {
+        "column_name": "param_n_m_flag"
+      },
+      {
+        "column_name": "c_fe"
+      },
+      {
+        "column_name": "c_fe_err"
+      },
+      {
+        "column_name": "c_fe_flag"
+      },
+      {
+        "column_name": "ci_fe"
+      },
+      {
+        "column_name": "ci_fe_err"
+      },
+      {
+        "column_name": "ci_fe_flag"
+      },
+      {
+        "column_name": "n_fe"
+      },
+      {
+        "column_name": "n_fe_err"
+      },
+      {
+        "column_name": "n_fe_flag"
+      },
+      {
+        "column_name": "o_fe"
+      },
+      {
+        "column_name": "o_fe_err"
+      },
+      {
+        "column_name": "o_fe_flag"
+      },
+      {
+        "column_name": "na_fe"
+      },
+      {
+        "column_name": "na_fe_err"
+      },
+      {
+        "column_name": "na_fe_flag"
+      },
+      {
+        "column_name": "mg_fe"
+      },
+      {
+        "column_name": "mg_fe_err"
+      },
+      {
+        "column_name": "mg_fe_flag"
+      },
+      {
+        "column_name": "al_fe"
+      },
+      {
+        "column_name": "al_fe_err"
+      },
+      {
+        "column_name": "al_fe_flag"
+      },
+      {
+        "column_name": "si_fe"
+      },
+      {
+        "column_name": "si_fe_err"
+      },
+      {
+        "column_name": "si_fe_flag"
+      },
+      {
+        "column_name": "p_fe"
+      },
+      {
+        "column_name": "p_fe_err"
+      },
+      {
+        "column_name": "p_fe_flag"
+      },
+      {
+        "column_name": "s_fe"
+      },
+      {
+        "column_name": "s_fe_err"
+      },
+      {
+        "column_name": "s_fe_flag"
+      },
+      {
+        "column_name": "k_fe"
+      },
+      {
+        "column_name": "k_fe_err"
+      },
+      {
+        "column_name": "k_fe_flag"
+      },
+      {
+        "column_name": "ca_fe"
+      },
+      {
+        "column_name": "ca_fe_err"
+      },
+      {
+        "column_name": "ca_fe_flag"
+      },
+      {
+        "column_name": "ti_fe"
+      },
+      {
+        "column_name": "ti_fe_err"
+      },
+      {
+        "column_name": "ti_fe_flag"
+      },
+      {
+        "column_name": "tiii_fe"
+      },
+      {
+        "column_name": "tiii_fe_err"
+      },
+      {
+        "column_name": "tiii_fe_flag"
+      },
+      {
+        "column_name": "v_fe"
+      },
+      {
+        "column_name": "v_fe_err"
+      },
+      {
+        "column_name": "v_fe_flag"
+      },
+      {
+        "column_name": "cr_fe"
+      },
+      {
+        "column_name": "cr_fe_err"
+      },
+      {
+        "column_name": "cr_fe_flag"
+      },
+      {
+        "column_name": "mn_fe"
+      },
+      {
+        "column_name": "mn_fe_err"
+      },
+      {
+        "column_name": "mn_fe_flag"
+      },
+      {
+        "column_name": "fe_h"
+      },
+      {
+        "column_name": "fe_h_err"
+      },
+      {
+        "column_name": "fe_h_flag"
+      },
+      {
+        "column_name": "co_fe"
+      },
+      {
+        "column_name": "co_fe_err"
+      },
+      {
+        "column_name": "co_fe_flag"
+      },
+      {
+        "column_name": "ni_fe"
+      },
+      {
+        "column_name": "ni_fe_err"
+      },
+      {
+        "column_name": "ni_fe_flag"
+      },
+      {
+        "column_name": "cu_fe"
+      },
+      {
+        "column_name": "cu_fe_err"
+      },
+      {
+        "column_name": "cu_fe_flag"
+      },
+      {
+        "column_name": "ce_fe"
+      },
+      {
+        "column_name": "ce_fe_err"
+      },
+      {
+        "column_name": "ce_fe_flag"
+      },
+      {
+        "column_name": "felem_c_m"
+      },
+      {
+        "column_name": "felem_c_m_err"
+      },
+      {
+        "column_name": "felem_ci_m"
+      },
+      {
+        "column_name": "felem_ci_m_err"
+      },
+      {
+        "column_name": "felem_n_m"
+      },
+      {
+        "column_name": "felem_n_m_err"
+      },
+      {
+        "column_name": "felem_o_m"
+      },
+      {
+        "column_name": "felem_o_m_err"
+      },
+      {
+        "column_name": "felem_na_h"
+      },
+      {
+        "column_name": "felem_na_h_err"
+      },
+      {
+        "column_name": "felem_mg_m"
+      },
+      {
+        "column_name": "felem_mg_m_err"
+      },
+      {
+        "column_name": "felem_al_h"
+      },
+      {
+        "column_name": "felem_al_h_err"
+      },
+      {
+        "column_name": "felem_si_m"
+      },
+      {
+        "column_name": "felem_si_m_err"
+      },
+      {
+        "column_name": "felem_p_m"
+      },
+      {
+        "column_name": "felem_p_m_err"
+      },
+      {
+        "column_name": "felem_s_m"
+      },
+      {
+        "column_name": "felem_s_m_err"
+      },
+      {
+        "column_name": "felem_k_h"
+      },
+      {
+        "column_name": "felem_k_h_err"
+      },
+      {
+        "column_name": "felem_ca_m"
+      },
+      {
+        "column_name": "felem_ca_m_err"
+      },
+      {
+        "column_name": "felem_ti_m"
+      },
+      {
+        "column_name": "felem_ti_m_err"
+      },
+      {
+        "column_name": "felem_tiii_m"
+      },
+      {
+        "column_name": "felem_tiii_m_err"
+      },
+      {
+        "column_name": "felem_v_h"
+      },
+      {
+        "column_name": "felem_v_h_err"
+      },
+      {
+        "column_name": "felem_cr_h"
+      },
+      {
+        "column_name": "felem_cr_h_err"
+      },
+      {
+        "column_name": "felem_mn_h"
+      },
+      {
+        "column_name": "felem_mn_h_err"
+      },
+      {
+        "column_name": "felem_fe_h"
+      },
+      {
+        "column_name": "felem_fe_h_err"
+      },
+      {
+        "column_name": "felem_co_h"
+      },
+      {
+        "column_name": "felem_co_h_err"
+      },
+      {
+        "column_name": "felem_ni_h"
+      },
+      {
+        "column_name": "felem_ni_h_err"
+      },
+      {
+        "column_name": "felem_cu_h"
+      },
+      {
+        "column_name": "felem_cu_h_err"
+      },
+      {
+        "column_name": "felem_ge_h"
+      },
+      {
+        "column_name": "felem_ge_h_err"
+      },
+      {
+        "column_name": "felem_rb_h"
+      },
+      {
+        "column_name": "felem_rb_h_err"
+      },
+      {
+        "column_name": "felem_ce_h"
+      },
+      {
+        "column_name": "felem_ce_h_err"
+      },
+      {
+        "column_name": "felem_nd_h"
+      },
+      {
+        "column_name": "felem_nd_h_err"
+      },
+      {
+        "column_name": "felem_yb_h"
+      },
+      {
+        "column_name": "felem_yb_h_err"
+      }
+    ]
+  },
+  {
+    "TableName": "SqlQuery",
+    "Rows": [
+      {
+        "query": "SELECT column_name FROM information_schema.columns WHERE table_name='aspcapStar'"
+      }
+    ]
+  }
+]

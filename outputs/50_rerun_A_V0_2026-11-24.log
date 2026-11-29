@@ -1,0 +1,31 @@
+  note: C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\A_V0 has stages without fingerprint (made before 20.11.); adopting the current one
+[A/V0] C from 49 (n_rv; 12288/12288 pixels counted); mocks P/H0/power/Nmin = 1000/1000/200/200; out C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\A_V0
+C:\Users\<user>\Documents\Gaia-Milchstrasse\scripts\spiral.py:268: RuntimeWarning: invalid value encountered in cast
+  gb = np.floor(2 * Gk).astype(int)
+  ring  1: N = 163,585, t_hat =   160, max Z1 =   1242.3 (P99 68.6), a = 0.135
+  ring  2: N = 181,999, t_hat =   195, max Z1 =   3351.5 (P99 72.5), a = 0.198
+C:\Users\<user>\Documents\Gaia-Milchstrasse\scripts\spiral.py:268: RuntimeWarning: invalid value encountered in cast
+  gb = np.floor(2 * Gk).astype(int)
+  ring  3: N = 223,653, t_hat =   185, max Z1 =   6649.5 (P99 100.5), a = 0.254
+  ring  4: N = 260,249, t_hat =   210, max Z1 =   5260.7 (P99 104.8), a = 0.209
+  ring  5: N = 234,824, t_hat =   270, max Z1 =   2620.6 (P99 83.4), a = 0.152
+  ring  6: N = 216,645, t_hat =   340, max Z1 =   2878.0 (P99 76.5), a = 0.160
+  ring  7: N = 194,194, t_hat =   360, max Z1 =   1772.4 (P99 78.7), a = 0.132
+  ring  8: N = 136,370, t_hat =   450, max Z1 =    943.4 (P99 61.7), a = 0.091
+  ring  9: N =  61,806, t_hat =   215, max Z1 =   1240.5 (P99 36.5), a = 0.200
+  ring 10: N =  37,640, t_hat =   260, max Z1 =    942.6 (P99 26.0), a = 0.227
+  ring 11: N =  27,013, t_hat =   295, max Z1 =    581.6 (P99 21.3), a = 0.201
+  ring 12: N =  20,003, t_hat =   290, max Z1 =    471.7 (P99 16.2), a = 0.216
+  note: C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\A_V0\Nmin.npz has no injection record (made before 21.11.); reused, not verified
+F1 data: 12/12 rings valid, b = 97.6 Myr/kpc (Theil-Sen 49.3), t0 = 263 Myr
+F1-H0: b = -2.4 +- 1.6 (gate failed in 0); p_H0 = 0.0010; permutation sd = 35.6, p_perm = 2.00e-05; p_F1 = 0.0010
+F1-power b_inj = 50: recovered b = 47.0 +- 1.8; power(0.025) = 1.00, power(0.05) = 1.00
+F1-power b_inj = 100: recovered b = 99.6 +- 1.7; power(0.025) = 1.00, power(0.05) = 1.00
+F1-power b_inj = 225: recovered b = -25.8 +- 78.2; power(0.025) = 0.01, power(0.05) = 0.01
+F2 data: N = 265,904, dZ2 = 1206.8, t_hat2 = 50, max Z2 = 4468 (gate P99 noise 17: True; selection-only P99 13681), A2(0) = 0.148, psi2(0) = 0.013; injected a(0) = 0.193, psi = 1.557 (first order 0.167, 1.559); t_hat1 = 100
+F2-H0: dZ2 = 181.5 +- 122.1; mock Z2(0) = 2911 vs data 2917; p = 0.0010
+F2-power t_inj = 50: dZ2 = 1476, t_hat2 median = 40; power(0.025) = 1.00, power(0.05) = 1.00
+F2-power t_inj = 200: dZ2 = 145, t_hat2 median = 30; power(0.025) = 0.01, power(0.05) = 0.03
+F2-power t_inj = 400: dZ2 = 172, t_hat2 median = 30; power(0.025) = 0.01, power(0.05) = 0.04
+WARNING: 52 reused injection stages have no kw record (['F1H0_ring01', 'F1H0_ring02', 'F1H0_ring03', 'F1H0_ring04'] ...); their injection may differ from the one in results.json. Delete them for a clean run.
+Holm: {'F1': True, 'F2': True}; total 1.7 min; wrote C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\A_V0/results.json

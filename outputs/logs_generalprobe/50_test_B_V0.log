@@ -1,0 +1,23 @@
+[B/V0] C from 49 (n_rv; 12288/12288 pixels counted); ring 6 N = 216,065, F2 window N = 266,200; load 2 s
+timing ring 6: build 11.8 s (54.7 us/star), draw 32 ms, stat 10 ms; 8 stars with empty selection row
+data ring 6: t_hat = 335 Myr, max Z1[100,1500] = 3043, Z1(0) = 1606, a1(t_hat) = 0.168
+  P mock 0: max Z1[100,1500] = 39.4, Z1(0) = 38.5, max|Z(t)-Z(-t)| = 25.6, t_hat = 100
+  P mock 1: max Z1[100,1500] = 54.8, Z1(0) = 83.0, max|Z(t)-Z(-t)| = 21.8, t_hat = 125
+  P mock 2: max Z1[100,1500] = 41.1, Z1(0) = 68.2, max|Z(t)-Z(-t)| = 9.8, t_hat = 175
+  injected m=1 a=0.168 t_inj=150: t_hat (odd part) = 155, argmax Z = 150
+  injected m=1 a=0.168 t_inj=300: t_hat (odd part) = 300, argmax Z = 300
+  injected m=1 a=0.168 t_inj=600: t_hat (odd part) = 600, argmax Z = 600
+F2 window: build 11 s; data dZ2 = 1221, t_hat2 = 50, a2(0) = 0.143, psi2(0) = 0.023
+  P mock 0: dZ2 = -147.3, Z2(0) = 12887.9, a2(0) = 0.311, psi2 = -0.003
+  P mock 1: dZ2 = -175.6, Z2(0) = 13005.0, a2(0) = 0.313, psi2 = -0.008
+  static term (calibrated at t = 0): a = 0.199, psi = 1.553; mock Z2(0) = 2650 vs data 2728
+  F2 injected t_inj=0: dZ2 = 673, t_hat2 = 20, Z2(0) = 9632
+  F2 injected t_inj=50: dZ2 = 2659, t_hat2 = 25, Z2(0) = 6960
+  F2 injected t_inj=200: dZ2 = 776, t_hat2 = 40, Z2(0) = 2617
+  F2 injected t_inj=400: dZ2 = -10, t_hat2 = 30, Z2(0) = 2699
+  validation mock 0: max|dtheta| = 1.7e-06, max|dOmega/Omega| = 6.6e-08, max|dZ1| = 0.00
+  validation mock 1: max|dtheta| = 1.8e-06, max|dOmega/Omega| = 6.6e-08, max|dZ1| = 0.00
+  validation mock 2: max|dtheta| = 1.7e-06, max|dOmega/Omega| = 6.6e-08, max|dZ1| = 0.00
+  validation mock 3: max|dtheta| = 1.7e-06, max|dOmega/Omega| = 6.6e-08, max|dZ1| = 0.00
+  validation mock 4: max|dtheta| = 1.8e-06, max|dOmega/Omega| = 6.6e-08, max|dZ1| = 0.00
+total 34 s

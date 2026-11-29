@@ -1,0 +1,97 @@
+[B/V0] C from 49 (n_rv; 12288/12288 pixels counted); mocks P/H0/power/Nmin = 1000/1000/200/200; out C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\B_V0
+    P_ring01: 1000 mocks, N = 164,021, 32 s
+  ring  1: N = 164,021, t_hat =   160, max Z1 =   1427.6 (P99 68.8), a = 0.143
+    P_ring02: 1000 mocks, N = 181,457, 37 s
+  ring  2: N = 181,457, t_hat =   200, max Z1 =   3538.3 (P99 73.5), a = 0.203
+
+=== 29.11.2026 00:52 : Lauf oben beim Ende der Claude-Sitzung abgebrochen (nach P_ring02, kein exit-Eintrag). Fortsetzung desselben Laufs: Stufen je eigener Seed [seed, *seed_key], Ordner-Fingerabdruck geprueft; P_ring01/02 (je 26596 B) werden wiederverwendet. ===
+[B/V0] C from 49 (n_rv; 12288/12288 pixels counted); mocks P/H0/power/Nmin = 1000/1000/200/200; out C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\B_V0
+  ring  1: N = 164,021, t_hat =   160, max Z1 =   1427.6 (P99 68.8), a = 0.143
+  ring  2: N = 181,457, t_hat =   200, max Z1 =   3538.3 (P99 73.5), a = 0.203
+    P_ring03: 1000 mocks, N = 225,124, 44 s
+  ring  3: N = 225,124, t_hat =   185, max Z1 =   6564.3 (P99 95.6), a = 0.251
+    P_ring04: 1000 mocks, N = 259,412, 49 s
+  ring  4: N = 259,412, t_hat =   210, max Z1 =   5044.6 (P99 98.9), a = 0.205
+    P_ring05: 1000 mocks, N = 236,101, 44 s
+  ring  5: N = 236,101, t_hat =   270, max Z1 =   2609.1 (P99 82.0), a = 0.151
+    P_ring06: 1000 mocks, N = 216,065, 41 s
+  ring  6: N = 216,065, t_hat =   335, max Z1 =   3043.4 (P99 79.6), a = 0.165
+    P_ring07: 1000 mocks, N = 194,311, 37 s
+  ring  7: N = 194,311, t_hat =   365, max Z1 =   1677.3 (P99 81.5), a = 0.128
+    P_ring08: 1000 mocks, N = 136,254, 26 s
+  ring  8: N = 136,254, t_hat =   455, max Z1 =    891.1 (P99 62.4), a = 0.095
+    P_ring09: 1000 mocks, N = 61,811, 12 s
+  ring  9: N =  61,811, t_hat =   210, max Z1 =   1313.3 (P99 33.4), a = 0.205
+    P_ring10: 1000 mocks, N = 37,349, 8 s
+  ring 10: N =  37,349, t_hat =   265, max Z1 =    914.1 (P99 24.2), a = 0.226
+    P_ring11: 1000 mocks, N = 27,087, 6 s
+  ring 11: N =  27,087, t_hat =   285, max Z1 =    673.9 (P99 20.1), a = 0.188
+    P_ring12: 1000 mocks, N = 20,479, 5 s
+  ring 12: N =  20,479, t_hat =   295, max Z1 =    522.1 (P99 16.7), a = 0.226
+  N_min frozen from config (section 9): [8000, 2000, 2000, 2000, 4000, 4000, 4000, 8000, 4000, 2000, 2000, 2000]
+F1 data: 12/12 rings valid, b = 97.2 Myr/kpc (Theil-Sen 49.5), t0 = 264 Myr
+    F1H0_ring01: 1000 mocks, N = 164,021, 53 s
+    F1H0_ring02: 1000 mocks, N = 181,457, 62 s
+    F1H0_ring03: 1000 mocks, N = 225,124, 80 s
+    F1H0_ring04: 1000 mocks, N = 259,412, 88 s
+    F1H0_ring05: 1000 mocks, N = 236,101, 76 s
+    F1H0_ring06: 1000 mocks, N = 216,065, 71 s
+    F1H0_ring07: 1000 mocks, N = 194,311, 61 s
+    F1H0_ring08: 1000 mocks, N = 136,254, 42 s
+    F1H0_ring09: 1000 mocks, N = 61,811, 19 s
+    F1H0_ring10: 1000 mocks, N = 37,349, 12 s
+    F1H0_ring11: 1000 mocks, N = 27,087, 9 s
+    F1H0_ring12: 1000 mocks, N = 20,479, 7 s
+F1-H0: b = -1.4 +- 1.6 (gate failed in 0); p_H0 = 0.0010; permutation sd = 35.9, p_perm = 6.00e-05; p_F1 = 0.0010
+    F1pow50_ring01: 200 mocks, N = 164,021, 11 s
+    F1pow50_ring02: 200 mocks, N = 181,457, 12 s
+    F1pow50_ring03: 200 mocks, N = 225,124, 16 s
+    F1pow50_ring04: 200 mocks, N = 259,412, 18 s
+    F1pow50_ring05: 200 mocks, N = 236,101, 15 s
+    F1pow50_ring06: 200 mocks, N = 216,065, 14 s
+    F1pow50_ring07: 200 mocks, N = 194,311, 12 s
+    F1pow50_ring08: 200 mocks, N = 136,254, 8 s
+    F1pow50_ring09: 200 mocks, N = 61,811, 4 s
+    F1pow50_ring10: 200 mocks, N = 37,349, 2 s
+    F1pow50_ring11: 200 mocks, N = 27,087, 2 s
+    F1pow50_ring12: 200 mocks, N = 20,479, 1 s
+F1-power b_inj = 50: recovered b = 47.2 +- 1.8; power(0.025) = 1.00, power(0.05) = 1.00
+    F1pow100_ring01: 200 mocks, N = 164,021, 10 s
+    F1pow100_ring02: 200 mocks, N = 181,457, 12 s
+    F1pow100_ring03: 200 mocks, N = 225,124, 16 s
+    F1pow100_ring04: 200 mocks, N = 259,412, 18 s
+    F1pow100_ring05: 200 mocks, N = 236,101, 15 s
+    F1pow100_ring06: 200 mocks, N = 216,065, 14 s
+    F1pow100_ring07: 200 mocks, N = 194,311, 12 s
+    F1pow100_ring08: 200 mocks, N = 136,254, 8 s
+    F1pow100_ring09: 200 mocks, N = 61,811, 4 s
+    F1pow100_ring10: 200 mocks, N = 37,349, 2 s
+    F1pow100_ring11: 200 mocks, N = 27,087, 2 s
+    F1pow100_ring12: 200 mocks, N = 20,479, 1 s
+F1-power b_inj = 100: recovered b = 99.4 +- 1.8; power(0.025) = 1.00, power(0.05) = 1.00
+    F1pow225_ring01: 200 mocks, N = 164,021, 11 s
+    F1pow225_ring02: 200 mocks, N = 181,457, 12 s
+    F1pow225_ring03: 200 mocks, N = 225,124, 16 s
+    F1pow225_ring04: 200 mocks, N = 259,412, 18 s
+    F1pow225_ring05: 200 mocks, N = 236,101, 15 s
+    F1pow225_ring06: 200 mocks, N = 216,065, 14 s
+    F1pow225_ring07: 200 mocks, N = 194,311, 12 s
+    F1pow225_ring08: 200 mocks, N = 136,254, 8 s
+    F1pow225_ring09: 200 mocks, N = 61,811, 4 s
+    F1pow225_ring10: 200 mocks, N = 37,349, 2 s
+    F1pow225_ring11: 200 mocks, N = 27,087, 2 s
+    F1pow225_ring12: 200 mocks, N = 20,479, 1 s
+F1-power b_inj = 225: recovered b = -10.6 +- 79.2; power(0.025) = 0.00, power(0.05) = 0.03
+    F2_P: 1000 mocks, N = 266,200, 50 s
+    F2_noise: 1000 mocks, N = 266,200, 51 s
+F2 data: N = 266,200, dZ2 = 1221.0, t_hat2 = 50, max Z2 = 4369 (gate P99 noise 18: True; selection-only P99 13611), A2(0) = 0.143, psi2(0) = 0.023; injected a(0) = 0.196, psi = 1.553 (first order 0.171, 1.552); t_hat1 = 100
+    F2_H0: 1000 mocks, N = 266,200, 93 s
+F2-H0: dZ2 = 259.2 +- 132.9; mock Z2(0) = 2744 vs data 2728; p = 0.0010
+    F2pow50: 200 mocks, N = 266,200, 19 s
+F2-power t_inj = 50: dZ2 = 1528, t_hat2 median = 40; power(0.025) = 1.00, power(0.05) = 1.00
+    F2pow200: 200 mocks, N = 266,200, 19 s
+F2-power t_inj = 200: dZ2 = 226, t_hat2 median = 35; power(0.025) = 0.01, power(0.05) = 0.04
+    F2pow400: 200 mocks, N = 266,200, 19 s
+F2-power t_inj = 400: dZ2 = 267, t_hat2 median = 35; power(0.025) = 0.02, power(0.05) = 0.04
+Holm: {'F1': True, 'F2': True}; total 25.9 min; wrote C:\Users\<user>\Documents\Gaia-Milchstrasse\data\spiral\mocks_dr3\B_V0/results.json and C:\Users\<user>\Documents\Gaia-Milchstrasse\outputs\50_results_B_V0.json
+exit 0  

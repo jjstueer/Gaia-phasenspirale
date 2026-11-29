@@ -1,0 +1,27 @@
+V0  : N = 2,370,981  b =    97.2  Theil-Sen =    49.5  dZ2 =   1221.0  t_hat2 = 50    (3 s)
+     V0 reproduces t_hat, b and dZ2 of script 50
+V1  : N = 2,368,153  b =    93.4  Theil-Sen =    47.0  dZ2 =   1375.6  t_hat2 = 45    (3 s)
+V2  : N = 2,369,131  b =    79.3  Theil-Sen =    51.0  dZ2 =   1343.3  t_hat2 = 45    (9 s)
+V3  : N = 2,363,732  b =   122.7  Theil-Sen =    68.2  dZ2 =   1284.6  t_hat2 = 50  {'dz_pc': 12.316946871578693, 'dvz_kms': 0.18602094054222107, 'n_rcyl300': 918675, 'n': 3925527}  (6 s)
+V4a : N = 1,185,437  b =    65.5  Theil-Sen =    36.3  dZ2 =    628.7  t_hat2 = 60    (3 s)
+V4b : N = 1,185,544  b =   136.3  Theil-Sen =    71.0  dZ2 =    467.9  t_hat2 = 35    (3 s)
+V5a : N = 1,206,309  b =     nan  Theil-Sen =     nan  dZ2 =    -21.7  t_hat2 = 50    (37 s)
+      S6 (diagnostic): dZ2 raw -22 +- 147, m=1 leak removed -405 +- 246 (noise factor 12.0)
+V5b : N = 1,164,672  b =     nan  Theil-Sen =     nan  dZ2 =   1217.1  t_hat2 = 45    (37 s)
+      S6 (diagnostic): dZ2 raw 1217 +- 117, m=1 leak removed 1564 +- 300 (noise factor 12.0)
+
+variant       N          b  theil_sen         dZ2  t_hat2      dZ2_S6
+     V0 2370981  97.184029  49.545455 1221.015055    50.0         NaN
+     V1 2368153  93.355969  46.969697 1375.613897    45.0         NaN
+     V2 2369131  79.349272  50.952381 1343.271414    45.0         NaN
+     V3 2363732 122.662959  68.194444 1284.640921    50.0         NaN
+    V4a 1185437  65.506091  36.349206  628.733958    60.0         NaN
+    V4b 1185544 136.320188  71.010101  467.943470    35.0         NaN
+    V5a 1206309        NaN        NaN  -21.738716    50.0 -405.462382
+    V5b 1164672        NaN        NaN 1217.085653    45.0 1563.588392
+sigma_syst(b) = half range over V0-V3 = 21.7 (V1-V3 only: 21.7)
+sigma_syst(theil_sen) = half range over V0-V3 = 10.6 (V1-V3 only: 10.6)
+sigma_syst(dZ2) = half range over V0-V3 = 77.3 (V1-V3 only: 45.5)
+sign rule (section 5): F1 b > 0 and Theil-Sen > 0 in all of ['V1', 'V2', 'V3', 'V4a', 'V4b']: True; F2 dZ2 > 0 in all of ['V1', 'V2', 'V3', 'V4a', 'V4b', 'V5a', 'V5b']: False
+wrote C:\Users\<user>\Documents\Gaia-Milchstrasse\outputs\53_spiral_variants_B.csv/.json/.png
+exit 0

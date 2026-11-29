@@ -1,0 +1,106 @@
+{
+  "_doc": "Release-agnostic settings for the DR4 pre-registered phase-spiral test (docs/dr4_preregistration.md). Change only 'release' and the column map when DR4 arrives.",
+  "release": "DR3",
+  "frame": {
+    "R0_kpc": 8.122,
+    "z_sun_pc": 20.8,
+    "v_sun_kms": [12.9, 245.6, 7.78],
+    "_note": "astropy Galactocentric as in scripts/11_transform_allsky.py (v_sun = astropy default, identical values). Project convention: vphi < 0 = prograde."
+  },
+  "potentials": {
+    "V0": {"name": "McMillan17", "ro_kpc": 8.21, "vo_kms": 233.1},
+    "V1": {"name": "MWPotential2014", "ro_kpc": 8.0, "vo_kms": 220.0},
+    "staeckel_delta_over_ro": 0.45
+  },
+  "variants": {
+    "V2_R0_kpc": 8.275,
+    "_S6": "Registrierung Abschnitt 7, S6 (v0.9.9): Leckdiagnose fuer V5a/b. Fit auf dem theta_z-Halbkreis mit 1, cos k theta, sin k theta bis k = S6_arc_mmax (spiral.arc_kernel); mmax = 3 hat Rauschfaktor 453 und ist unbrauchbar, mmax = 2 hat 12. Bootstrap-Streuung mit S6_n_boot Ziehungen. Nur Diagnose.",
+    "S6_arc_mmax": 2,
+    "S6_n_boot": 200,
+    "S6_seed": 20261124
+  },
+  "cuts": {
+    "r_cyl_max_pc": 1000.0,
+    "abs_z_max_pc": 1500.0,
+    "parallax_over_error_min": 10.0,
+    "ruwe_max": 1.4,
+    "rv_error_max_kms": 5.0,
+    "Jz_min_kpc_kms": 2.0,
+    "Jz_max_kpc_kms": 50.0
+  },
+  "rings_F1": {
+    "Rg_ref_vc_kms": 233.0,
+    "Rg_edges_kpc": [7.0, 7.25, 7.5, 7.75, 8.0, 8.25, 8.5, 8.75, 9.0, 9.25, 9.5, 9.75, 10.0]
+  },
+  "window_F2_Lz_kpc_kms": [1350.0, 1550.0],
+  "halves": {
+    "seed": 20261116,
+    "rule": "half = splitmix64(source_id XOR seed) & 1; 0 = A (development), 1 = B (dress rehearsal)"
+  },
+  "stat": {
+    "t_grid_myr": [-1500.0, 1500.0, 5.0],
+    "omega_bins": 4000
+  },
+  "mocks": {
+    "_doc": "Section 4 of docs/dr4_preregistration.md. Injected amplitude/phase = measured complex coefficient minus the mean of the phase-mixed (P) mocks at the same t (selection imprint removed).",
+    "seed": 20261119,
+    "K_theta_bins": 64,
+    "n_P": 1000, "n_H0": 1000, "n_power": 200, "n_Nmin": 200, "n_perm": 100000, "n_perm_power": 10000,
+    "F1_b_inj_myr_per_kpc": [50, 100, 225], "F1_Rg_pivot_kpc": 8.5,
+    "F2_t_inj_myr": [50, 200, 400],
+    "Nmin_grid": [2000, 4000, 8000, 16000, 32000, 64000, 128000],
+    "Nmin_tol_myr": 50, "Nmin_frac": 0.9,
+    "Nmin_frozen": [8000, 2000, 2000, 2000, 4000, 4000, 4000, 8000, 4000, 2000, 2000, 2000],
+    "_doc_Nmin_frozen": "Section 9: N_min per ring from DR3 half A, V0, real C (20.11.). 50 recomputes N_min only for DR3 half A (development, any variant); every other set (half B, DR4 new stars) uses these values.",
+    "valid_quantile": 0.99, "alpha_holm_first": 0.025, "alpha": 0.05
+  },
+  "decision": {
+    "_doc": "Section 6 of docs/dr4_preregistration.md, applied by scripts/55_decision.py to the outputs of 50 (V0) and 53 (variants). Not part of the mock fingerprint of 50.",
+    "F1_no_threshold_myr_per_kpc": 50.0, "F1_no_z": 1.645,
+    "F2_no_power_min": 0.8, "F2_no_power_t_inj_myr": 50, "F2_no_power_alpha": 0.025,
+    "F2_phase_nsigma": 2.0
+  },
+  "download": {
+    "_doc": "52_release_ingest.py (section 2 of docs/dr4_preregistration.md). The ADQL selects archive_columns[name] AS name for every name; a DR4 rename is a column-map edit only. Rows are fetched in source_id ranges of HEALPix level healpix_level, each checked against COUNT(*).",
+    "where": "radial_velocity IS NOT NULL AND parallax > 0.54 AND parallax_over_error >= 10 AND ruwe < 1.4 AND radial_velocity_error <= 5",
+    "names": ["source_id", "ra", "dec", "l", "b", "parallax", "parallax_error", "pmra", "pmdec", "radial_velocity",
+                "radial_velocity_error", "phot_g_mean_mag", "bp_rp", "ruwe"],
+    "healpix_level": 3,
+    "_check_20261120": "DR3 registered volume: min parallax 0.5508 mas, so the prefilter drops no DR3 sample star (margin 0.0008 mas).",
+    "_check_20261124": "Geometric floor of the registered cylinder (r_cyl <= 1000 pc, |z| <= 1500 pc after z_sun, via _common.galactocentric): 0.5495 mas, so 0.55 cut the corner shell 1818-1820 pc. Lowered to 0.54; 52 checks the prefilter against the conservative bound 1/hypot(r_cyl_max, abs_z_max + |z_sun| (1 + r_cyl_max/R0)) = 0.5488 mas."
+  },
+  "sources": {
+    "DR3": {
+      "local_table": "data/gaia_dr3_galactocentric_allsky",
+      "_note": "DR3 sample is the existing all-sky RVS table (cuts there: parallax_over_error > 5, ruwe < 1.4, radial_velocity_error < 5); the stricter registered cuts are applied locally.",
+      "columns": {"source_id": "source_id", "parallax": "parallax", "parallax_error": "parallax_error",
+                  "rv_error": "radial_velocity_error", "ruwe": "ruwe", "G": "phot_g_mean_mag",
+                  "l": "l", "b": "b", "R": "R", "phi": "phi", "z": "z", "vR": "vR", "vphi": "vphi", "vz": "vz",
+                  "r_cyl": "r_cyl_sun_pc"},
+      "archive_table": "gaiadr3.gaia_source",
+      "selection_tap": "https://gaia.ari.uni-heidelberg.de/tap",
+      "archive_columns": {},
+      "crossmatch": {"table": "gaiadr3.dr2_neighbourhood", "new_id": "dr3_source_id", "old_id": "dr2_source_id",
+                     "_note": "only for the 52 --test mechanism check; the DR3 flags are not used"},
+      "previous": {"table": "gaiadr2.gaia_source", "old_where": "radial_velocity IS NOT NULL",
+                   "_note": "only for 48 --test (n_new as DR3 vs DR2)"}
+    },
+    "DR4": {
+      "_note": "Checked 2026-11-29 against the DR4 draft data model (2026-05-20): gaia_source carries source_id, ra, dec, l, b, parallax, parallax_error, parallax_over_error, pmra, pmdec, radial_velocity, radial_velocity_error, phot_g_mean_mag, bp_rp, ruwe under the DR3 names, so archive_columns stays empty and no rv_table is set (registration section 2, first row). Check again on 2026-12-02 against the released model (column mapping only, allowed deviation per section 8). An empty archive_columns means identical names. local_table is written by 52 with the DR3 column names, so columns equals the DR3 map.",
+      "archive_table": "gaiadr4.gaia_source",
+      "selection_tap": "https://gaia.ari.uni-heidelberg.de/tap", "_note_selection_tap": "48 counts here with archive_table; if the ARI mirror has no DR4 on 2026-12-02, use https://gea.esac.esa.int/tap-server/tap and measure the run time again",
+      "archive_columns": {},
+      "crossmatch": {"table": "gaiadr4.dr3_neighbourhood", "new_id": "source_id", "old_id": "dr3_source_id",
+                     "_note": "column names from the DR4 draft data model (2026-05-20, section 7.3): source_id (DR4), dr3_source_id; all rows count (within 2 arcsec), probable_match is not used (registration section 2: new = no partner with a DR3 RV). Check on 2026-12-02 against the released model"},
+      "astrometry_where": "astrometric_params IN (31, 95)",
+      "_note_astrometry_where": "registration section 2, 5- or 6-parameter solution: DR4 gaia_source consolidates the best astrometry across DPAC, including non-single-star solutions (astrometry_origin nss_*; astrometric_params with acceleration/orbit bits, e.g. 479). 31 = 5p, 95 = 6p (draft data model, table under astrometric_params). DR3 needs no key (only 5p/6p solutions carry a parallax there)",
+      "previous": {"table": "gaiadr3.gaia_source", "old_where": "radial_velocity IS NOT NULL",
+                   "_note": "48 counts n_new server-side against this; old_where must equal WHERE in 51_dr3_rv_list.py (the list 52 uses)"},
+      "local_table": "data/gaia_dr4_galactocentric",
+      "columns": {"source_id": "source_id", "parallax": "parallax", "parallax_error": "parallax_error",
+                  "rv_error": "radial_velocity_error", "ruwe": "ruwe", "G": "phot_g_mean_mag",
+                  "l": "l", "b": "b", "R": "R", "phi": "phi", "z": "z", "vR": "vR", "vphi": "vphi", "vz": "vz",
+                  "r_cyl": "r_cyl_sun_pc"}
+    }
+  }
+}

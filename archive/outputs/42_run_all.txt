@@ -1,0 +1,46 @@
+Sample all: rows 19320674, after cuts 7569477, inside Lz range 7564976
+Windows (frozen 2026-11-16): Hercules Lz=-1589, Sirius Lz=-2019, Hyades Lz=-1832, Pleiades Lz=-1816, Horn Lz=-1670, HR 1614 Lz=-1507, Arcturus classical Lz=-1056, AF06 / Arcturus g1 Lz=-1259
+
+Knot robustness (frac0 per window):
+  knot  n_ctrl  overall95      Hercules        Sirius        Hyades      Pleiades          Horn       HR 1614  Arcturus cla  AF06 / Arctu
+   200      13     0.2492        0.0423        0.0574        0.0685        0.0665       -0.0619        0.0159       -0.0334        0.0342
+   300      13     0.3326       -0.0052        0.1153        0.1270        0.1107       -0.0922       -0.0237       -0.0633        0.0893
+   450      13     0.3248       -0.0632        0.2076        0.0729        0.0460       -0.1655       -0.0453       -0.0476        0.1582
+
+Control floor (knot 300): overall 95% = 0.3326 from n=13 controls
+  Hercules: frac0=-0.0052 floor95=0.3326 p=0.714 (n_sel=13)
+  Sirius: frac0=+0.1153 floor95=0.3326 p=0.214 (n_sel=13)
+  Hyades: frac0=+0.1270 floor95=0.3326 p=0.214 (n_sel=13)
+  Pleiades: frac0=+0.1107 floor95=0.3326 p=0.214 (n_sel=13)
+  Horn: frac0=-0.0922 floor95=0.3326 p=0.786 (n_sel=13)
+  HR 1614: frac0=-0.0237 floor95=0.3326 p=0.714 (n_sel=13)
+  Arcturus classical: frac0=-0.0633 floor95=0.3326 p=0.714 (n_sel=13)
+  AF06 / Arcturus g1: frac0=+0.0893 floor95=0.3326 p=0.214 (n_sel=13)
+WARNING: only 3 quiet controls found
+Control median frac = +0.0100; quiet controls: -820, -2640, -2250
+
+Injection results (f_det at point floor95):
+        Hercules sigma=4: floor95=0.3326 f_det=not reached
+        Hercules sigma=8: floor95=0.3326 f_det=not reached
+          Sirius sigma=4: floor95=0.3326 f_det=not reached
+          Sirius sigma=8: floor95=0.3326 f_det=not reached
+          Hyades sigma=4: floor95=0.3326 f_det=0.4940
+          Hyades sigma=8: floor95=0.3326 f_det=not reached
+        Pleiades sigma=4: floor95=0.3326 f_det=not reached
+        Pleiades sigma=8: floor95=0.3326 f_det=not reached
+            Horn sigma=4: floor95=0.3326 f_det=not reached
+            Horn sigma=8: floor95=0.3326 f_det=not reached
+         HR 1614 sigma=4: floor95=0.3326 f_det=not reached
+         HR 1614 sigma=8: floor95=0.3326 f_det=not reached
+  Arcturus classical sigma=4: floor95=0.3326 f_det=not reached
+  Arcturus classical sigma=8: floor95=0.3326 f_det=not reached
+  AF06 / Arcturus g1 sigma=4: floor95=0.3326 f_det=not reached
+  AF06 / Arcturus g1 sigma=8: floor95=0.3326 f_det=not reached
+  Kontrolle -820 sigma=4: floor95=0.3326 f_det=not reached
+  Kontrolle -820 sigma=8: floor95=0.3326 f_det=not reached
+  Kontrolle -2640 sigma=4: floor95=0.3326 f_det=not reached
+  Kontrolle -2640 sigma=8: floor95=0.3326 f_det=not reached
+  Kontrolle -2250 sigma=4: floor95=0.3326 f_det=not reached
+  Kontrolle -2250 sigma=8: floor95=0.3326 f_det=not reached
+Runtime 4.0 s
+Wrote C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\42_lz_ridge_1d.png / .json / _log.txt

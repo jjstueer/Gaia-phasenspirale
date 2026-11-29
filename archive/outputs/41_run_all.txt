@@ -1,0 +1,44 @@
+Sample=all, Sterne=3,846,968, Gewicht-Mittel=2.336
+Gitter: nt 220x180, erweitert 300x260 (PAD=40 Bins)
+C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\scripts\41_wavelet_calibration_local.py:191: RuntimeWarning: invalid value encountered in divide
+  fr_map = Ec / c3c
+Vorab-Fenster eingefroren am: 2026-11-16; Radius R_AP=8.0 km/s
+Kontrollkandidaten=750, verworfen nahe Fenster=143, verworfen mu<25=306, behalten=301
+Kontroll-Floor: Median=-3.88 %, 95%-Quantil alle=2.85 %
+  Hercules: frac0=5.12 %, floor95=3.31 %, p=0.0417 (n_sel=47, logmu=2.94)
+  Sirius: frac0=11.11 %, floor95=2.95 %, p=0.0323 (n_sel=30, logmu=3.27)
+  Hyades: frac0=11.13 %, floor95=2.95 %, p=0.0323 (n_sel=30, logmu=3.29)
+  Pleiades: frac0=6.26 %, floor95=2.95 %, p=0.0323 (n_sel=30, logmu=3.39)
+  Horn: frac0=1.32 %, floor95=3.65 %, p=0.1429 (n_sel=69, logmu=2.74)
+  HR 1614: frac0=-0.03 %, floor95=4.05 %, p=0.3587 (n_sel=91, logmu=2.57)
+  Arcturus classical: frac0=-6.90 %, floor95=-0.06 %, p=0.5085 (n_sel=58, logmu=1.39)
+  AF06 / Arcturus g1: frac0=-2.42 %, floor95=2.36 %, p=0.3162 (n_sel=135, logmu=2.03)
+Ruhige Kontrollen: (-156,54) frac=-3.88 %, (-164,-82) frac=-3.85 %, (-228,86) frac=-3.91 %, (-252,-74) frac=-3.65 %
+Hercules: f_det sigma4=0.09052844167146973, sigma8=0.16293262124090324
+Sirius: f_det sigma4=0.08078571295641929, sigma8=0.17548097339629182
+Hyades: f_det sigma4=0.08026703205338567, sigma8=0.17012433430623858
+Pleiades: f_det sigma4=0.07898872806804269, sigma8=0.14675554249980302
+Horn: f_det sigma4=0.09746784846049719, sigma8=0.16741445511876063
+HR 1614: f_det sigma4=0.10381703005643574, sigma8=0.18444488626378175
+Arcturus classical: f_det sigma4=0.02, sigma8=0.02
+AF06 / Arcturus g1: f_det sigma4=0.05673156531781232, sigma8=0.09160896679837643
+Ruhe 1 (-156, 54): f_det sigma4=0.033661616161764274, sigma8=0.05179456658959894
+Ruhe 2 (-164, -82): f_det sigma4=0.02, sigma8=0.02
+Ruhe 3 (-228, 86): f_det sigma4=0.040517473138008006, sigma8=0.06028133927894
+Ruhe 4 (-252, -74): f_det sigma4=0.09775841784371064, sigma8=0.15330105608473973
+
+Zusammenfassung f_det (sigma 4 / sigma 8):
+  Hercules: 9.05 % / 16.29 %
+  Sirius: 8.08 % / 17.55 %
+  Hyades: 8.03 % / 17.01 %
+  Pleiades: 7.90 % / 14.68 %
+  Horn: 9.75 % / 16.74 %
+  HR 1614: 10.38 % / 18.44 %
+  Arcturus classical: 2.00 % / 2.00 %
+  AF06 / Arcturus g1: 5.67 % / 9.16 %
+  Ruhe 1 (-156, 54): 3.37 % / 5.18 %
+  Ruhe 2 (-164, -82): 2.00 % / 2.00 %
+  Ruhe 3 (-228, 86): 4.05 % / 6.03 %
+  Ruhe 4 (-252, -74): 9.78 % / 15.33 %
+Laufzeit: 5.2 s
+Ausgabe: C:\Users\<user>\AppData\Local\Claude-Data\claude_pzs8sxrjxfjjc\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\outputs\41_wavelet_calibration_local.png/.json/_log.txt

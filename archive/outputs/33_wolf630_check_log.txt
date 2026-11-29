@@ -1,0 +1,17 @@
+Local sample: 3,846,968 stars.
+
+Wolf 630 literature positions vs. this project's two independent maps:
+position                                             (vphi,vR)  GMM contrast  bias-corr frac  bias-corr Z
+Eggen classical (U,V)=(25,-33)                (-212.6, -37.9)       -17.4%           5.0%         14.2
+Bobylev & Bajkova 2016, RAVE4 (30,-40)        (-205.6, -42.9)       -16.0%           7.7%         19.9
+Antoja+ Hipparcos wavelet W1 (21,-26)         (-219.6, -33.9)       -15.3%          -3.3%        -14.2
+Antoja+ Hipparcos wavelet W2 (40,-24)         (-221.6, -52.9)        -1.9%           1.8%          4.3
+
+For comparison, same readout at already-confirmed/identified features:
+Hercules (-192,25)                            (-192.0, +25.0)        11.4%           1.9%          6.0
+horn/Dehnen98-G6 peak (-205,-73)              (-205.0, -73.0)        56.2%          27.1%         40.3
+Arcturus classical null (-130,0)              (-130.0,  +0.0)       -22.5%          -0.4%          1.2
+
+Note: 28_vphi210_feature.py's own GMM used sklearn defaults (tol=1e-3, no max_iter override) -- the UNCONVERGED setting flagged as a bug back in 16/17 and fixed with tol=1e-7, max_iter=500 ever since. This script's GMM contrast map uses the fixed settings, so it is not numerically the same background model as 28's figure, which may explain any sign/magnitude disagreement with that figure's visual impression.
+
+Saved C:\Users\<user>\AppData\Local\Packages\Claude_pzs8sxrjxfjjc\LocalCache\Roaming\Claude\scratch-workspaces\23d409b0-1c16-4b6c-bbcd-6f750cee5ff9\093bef26-022b-4055-9b6d-3cf1d466d153\scratch-2026-10-14-d2bd0d\scripts\..\outputs\33_wolf630_check.png

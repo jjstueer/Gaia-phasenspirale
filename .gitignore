@@ -1,0 +1,13 @@
+# Rohdaten (7,7 GB, aus 10/22/36 jederzeit neu abfragbar) - nicht versionieren
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Caches der archivierten Skripte
+archive/outputs/*.npz
+
+# Editor/OS
+.DS_Store
+Thumbs.db
