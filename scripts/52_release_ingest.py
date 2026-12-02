@@ -201,7 +201,7 @@ XM_JOIN = bool(DL.get("xm_join", False))
 # the join has ~3 % more rows than the data job (several neighbours per star: 391,537 rows for 380,419 stars over
 # pixels 8-26 on 2.12.2026, every star present), so it gets its own bound at or below its proven complete size
 XM_ROWS = int(DL.get("xm_rows", ROWS))
-COUNT_BLOCK = 64
+COUNT_BLOCK = int(DL.get("count_block", 64))     # pixels per grouped COUNT job (768 = one job for all pixels)
 
 
 def df(t):
