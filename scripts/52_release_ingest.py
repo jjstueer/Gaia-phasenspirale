@@ -198,6 +198,9 @@ def fetch_once(path, select, cols, pix):
 # Without both keys (or 0) 52 runs exactly as before.
 ROWS = int(DL.get("job_rows", 0))
 XM_JOIN = bool(DL.get("xm_join", False))
+# the join has ~3 % more rows than the data job (several neighbours per star: 391,537 rows for 380,419 stars over
+# pixels 8-26 on 2.12.2026, every star present), so it gets its own bound at or below its proven complete size
+XM_ROWS = int(DL.get("xm_rows", ROWS))
 COUNT_BLOCK = 64
 
 
@@ -277,7 +280,7 @@ def fetch_xm_join(groups, raw_dir):
     with the release table under the same filter over the run's id range (the server does not know the candidates,
     which need the DR3 RV list and the frame), then cut locally to the candidates and split into xm_<pix>.parquet
     (same content as fetch_xm). Checked: integer ids without nulls, every new id inside the range, and fewer rows than
-    ROWS (ROWS is below the proven complete job size, so a silent row cap would have to show up as >= ROWS). A run
+    XM_ROWS (at or below the proven complete join size, so a silent row cap would have to show up as >= XM_ROWS). A run
     that fails a check writes nothing: finish_pixel then falls back to fetch_xm (IN lists)."""
     xm, sid = SRC["crossmatch"], AC.col("source_id", True)     # g. prefix: both tables have a source_id column
     todo = [p for p in sorted(groups) if not os.path.exists(os.path.join(raw_dir, f"xm_{p:03d}.parquet"))]
@@ -295,7 +298,7 @@ def fetch_xm_join(groups, raw_dir):
         bad = [c for c in ("source_id_new", "old_id")
                if not pd.api.types.is_integer_dtype(t[c]) or t[c].isna().any()]
         new = t["source_id_new"].to_numpy(np.int64) if not bad else None
-        if bad or len(t) >= ROWS or not ((new >= lo) & (new < hi)).all():
+        if bad or len(t) >= XM_ROWS or not ((new >= lo) & (new < hi)).all():
             print(f"xm join {r[0]}-{r[-1]}: {len(t)} rows, bad columns {bad} or ids outside the range, "
                   f"IN-list path", flush=True)
             continue
@@ -420,7 +423,7 @@ def main():
         has = [p for p in todo if os.path.exists(os.path.join(out_dir, f"chunk_pix_{p:03d}.parquet"))]
         units = [[p] for p in has] + plan_blocks([p for p in todo if p not in set(has)], counts)
         print(f"bulk access: {len(units) - len(has)} blocks for {len(todo) - len(has)} pixels "
-              f"(job_rows {ROWS:,}, xm_join {XM_JOIN})", flush=True)
+              f"(job_rows {ROWS:,}, xm_join {XM_JOIN}, xm_rows {XM_ROWS:,})", flush=True)
     else:
         units, counts = [[p] for p in todo], None
 

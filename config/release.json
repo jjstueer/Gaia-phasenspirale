@@ -66,9 +66,12 @@
     "names": ["source_id", "ra", "dec", "l", "b", "parallax", "parallax_error", "pmra", "pmdec", "radial_velocity",
                 "radial_velocity_error", "phot_g_mean_mag", "bp_rp", "ruwe"],
     "healpix_level": 3,
+    "job_rows": 360000,
+    "xm_join": true,
+    "xm_rows": 391537,
     "selection_block": 128,
     "selection_threads": 8,
-    "_access_20261202": "Access only (same rows, same checks): selection_block/selection_threads = 48 counts by grouped async jobs over 128 pixels, 8 blocks in flight (96 of 96 already counted pixels identical on 2.12.2026). Reason: the ESA queue made every job wait ~25 min on the DR4 release day.",
+    "_access_20261202": "Access only (same rows, same checks): job_rows = 52 fetches runs of consecutive pixels in one async job below this many rows (a job of 380,419 rows came back complete, equal to its COUNT, on 2.12.2026); xm_join = crossmatch per run by one server-side join under the same filter, cut locally to the candidates (pixels 0 and 1 identical to the IN-list result); xm_rows = bound for that join, the proven complete size 391,537 (every star of the 380,419 present); selection_block/selection_threads = 48 counts by grouped async jobs over 128 pixels, 8 blocks in flight (96 of 96 already counted pixels identical on 2.12.2026). Reason: the ESA queue made every job wait ~25 min on the DR4 release day.",
     "_check_20261120": "DR3 registered volume: min parallax 0.5508 mas, so the prefilter drops no DR3 sample star (margin 0.0008 mas).",
     "_check_20261124": "Geometric floor of the registered cylinder (r_cyl <= 1000 pc, |z| <= 1500 pc after z_sun, via _common.galactocentric): 0.5495 mas, so 0.55 cut the corner shell 1818-1820 pc. Lowered to 0.54; 52 checks the prefilter against the conservative bound 1/hypot(r_cyl_max, abs_z_max + |z_sun| (1 + r_cyl_max/R0)) = 0.5488 mas."
   },
