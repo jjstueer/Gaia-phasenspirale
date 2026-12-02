@@ -1,6 +1,6 @@
 {
   "_doc": "Release-agnostic settings for the DR4 pre-registered phase-spiral test (docs/dr4_preregistration.md). Change only 'release' and the column map when DR4 arrives.",
-  "release": "DR3",
+  "release": "DR4",
   "frame": {
     "R0_kpc": 8.122,
     "z_sun_pc": 20.8,
@@ -88,7 +88,7 @@
     "DR4": {
       "_note": "Checked 2026-11-29 against the DR4 draft data model (2026-05-20): gaia_source carries source_id, ra, dec, l, b, parallax, parallax_error, parallax_over_error, pmra, pmdec, radial_velocity, radial_velocity_error, phot_g_mean_mag, bp_rp, ruwe under the DR3 names, so archive_columns stays empty and no rv_table is set (registration section 2, first row). Check again on 2026-12-02 against the released model (column mapping only, allowed deviation per section 8). An empty archive_columns means identical names. local_table is written by 52 with the DR3 column names, so columns equals the DR3 map.",
       "archive_table": "gaiadr4.gaia_source",
-      "selection_tap": "https://gaia.ari.uni-heidelberg.de/tap", "_note_selection_tap": "48 counts here with archive_table; if the ARI mirror has no DR4 on 2026-12-02, use https://gea.esac.esa.int/tap-server/tap and measure the run time again",
+      "selection_tap": "https://gea.esac.esa.int/tap-server/tap", "_note_selection_tap_2026_12_02": "switched to ESA on 2026-12-02 12:40 CET (service choice, runbook section 1): the ARI mirror lists only the schemas gaiadr4, gaiadr4_complements, ivoa, TAP_SCHEMA; gaiadr3.gaia_source is unknown there, so the n_new NOT EXISTS against previous.table cannot run on ARI", "_note_selection_tap": "48 counts here with archive_table; if the ARI mirror has no DR4 on 2026-12-02, use https://gea.esac.esa.int/tap-server/tap and measure the run time again",
       "archive_columns": {},
       "crossmatch": {"table": "gaiadr4.dr3_neighbourhood", "new_id": "source_id", "old_id": "dr3_source_id",
                      "_note": "column names from the DR4 draft data model (2026-05-20, section 7.3): source_id (DR4), dr3_source_id; all rows count (within 2 arcsec), probable_match is not used (registration section 2: new = no partner with a DR3 RV). Check on 2026-12-02 against the released model"},
