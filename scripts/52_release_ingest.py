@@ -40,7 +40,8 @@ os.environ.setdefault("SSL_CERT_FILE", certifi.where())
 import numpy as np
 import pandas as pd
 
-from _common import ROOT, release_config, galactocentric, archive_fetch_range, id_fingerprint, check_stamps, ArchiveCols
+from _common import (ROOT, release_config, galactocentric, archive_fetch_range, id_fingerprint, check_stamps,
+                     ArchiveCols, archive_login)
 
 CFG = release_config()
 REL = CFG["release"]
@@ -66,6 +67,11 @@ def select_sql():
 def where_sql():
     """The filter in archive column names (a DR4 rename or the RV join must reach the WHERE clause)."""
     return AC.where(AC.with_astrometry(DL["where"]))
+
+
+def xm_where_sql():
+    """where_sql with the g. prefix on every column, for the crossmatch join (fetch_xm_join)."""
+    return AC.where(AC.with_astrometry(DL["where"]), True)
 
 
 def count_sql():
@@ -101,13 +107,37 @@ def config_stamp():
     return hashlib.sha256(json.dumps(dep, sort_keys=True).encode()).hexdigest()
 
 
-def job(q):
-    from astroquery.gaia import Gaia
-    Gaia.ROW_LIMIT = -1
+_GAIA = {}
+_GAIA_LOCK = threading.Lock()
+
+
+def gaia():
+    """The astroquery Gaia client, logged in once per process if a credentials file exists (_common.archive_login,
+    added 2.12.2026: access only, query texts and rows unchanged)."""
+    with _GAIA_LOCK:
+        if not _GAIA:
+            from astroquery.gaia import Gaia
+            Gaia.ROW_LIMIT = -1
+            _GAIA["auth"] = archive_login(Gaia)
+            _GAIA["G"] = Gaia
+            print("archive: logged in" if _GAIA["auth"] else "archive: anonymous", flush=True)
+    return _GAIA["G"], _GAIA["auth"]
+
+
+def job(q, **kw):
+    """One async job, results as returned by astroquery; kw goes to launch_job_async."""
+    G, auth = gaia()
     err = None
     for attempt in range(4):
         try:
-            return Gaia.launch_job_async(q, output_format="csv", verbose=False).get_results()
+            j = G.launch_job_async(q, output_format="csv", verbose=False, **kw)
+            r = j.get_results()
+            if auth:        # a logged-in user's jobs stay in the archive's user space and count against its quota
+                try:
+                    G.remove_jobs([j.jobid])
+                except Exception:
+                    pass
+            return r
         except Exception as e:          # network errors, timeouts, server 5xx
             err = e
             time.sleep(10 * (attempt + 1))
@@ -147,7 +177,8 @@ def fetch_xm(path, ids, chunk=2000):
 def fetch_once(path, select, cols, pix):
     """Fetch [pix*P, (pix+1)*P) under the filter into `path` (write-then-rename) unless it exists."""
     if not os.path.exists(path):
-        t = archive_fetch_range(job, select, where_sql(), pix * P, (pix + 1) * P, id_col=AC.col("source_id"))
+        t = archive_fetch_range(job, select, where_sql(), pix * P, (pix + 1) * P, id_col=AC.col("source_id"),
+                                **({"limit": ROWS} if ROWS else {}))
         t = pd.DataFrame(columns=cols) if t is None else t[cols]
         sid = t[cols[0]]
         if len(t) and not ((sid >= pix * P) & (sid < (pix + 1) * P)).all():
@@ -157,19 +188,144 @@ def fetch_once(path, select, cols, pix):
     return pd.read_parquet(path)
 
 
-def ingest_pixel(pix, raw_dir, out_dir, in_list):
-    out = os.path.join(out_dir, f"chunk_pix_{pix:03d}.parquet")
-    if os.path.exists(out):
-        return len(pd.read_parquet(out, columns=["source_id"]))
+# Bulk access (2.12.2026, access only: the same rows, the same COUNT checks, the same files). On DR4 release day the
+# ESA queue made every async job take ~15 min, whatever its size, and the per-pixel path needs ~4 jobs per pixel.
+# download.job_rows > 0: per-pixel COUNT(*) from grouped jobs over COUNT_BLOCK pixels, then one data job per run of
+# consecutive pixels with fewer than job_rows rows in total; the download must match the summed COUNT and every pixel
+# its own COUNT, else that pixel falls back to the per-pixel path (fetch_once). download.xm_join: the crossmatch of a
+# block comes from one server-side join under the same filter, cut locally to the candidates, instead of IN lists
+# (an uploaded id table was tried first; the ESA server answered with an error page).
+# Without both keys (or 0) 52 runs exactly as before.
+ROWS = int(DL.get("job_rows", 0))
+XM_JOIN = bool(DL.get("xm_join", False))
+COUNT_BLOCK = 64
+
+
+def df(t):
+    return t if isinstance(t, pd.DataFrame) else t.to_pandas()
+
+
+def pixel_counts(raw_dir):
+    """COUNT(*) under the filter for every pixel (grouped jobs over COUNT_BLOCK pixels), cached in raw_dir."""
+    path = os.path.join(raw_dir, "pixel_counts.csv")
+    if not os.path.exists(path):
+        from concurrent.futures import ThreadPoolExecutor
+        sid = AC.col("source_id")
+
+        def one(b):
+            return df(job(f"SELECT {sid} / {P} AS pix, COUNT(*) AS n FROM {AC.from_()} WHERE {sid} >= {b * P} AND "
+                          f"{sid} < {min(b + COUNT_BLOCK, NPIX) * P} AND ({where_sql()}) GROUP BY pix"))
+        with ThreadPoolExecutor(NTHREADS) as ex:
+            c = pd.concat(list(ex.map(one, range(0, NPIX, COUNT_BLOCK))), ignore_index=True)[["pix", "n"]]
+        c = c.astype(np.int64).sort_values("pix")
+        if c.pix.duplicated().any() or c.pix.min() < 0 or c.pix.max() >= NPIX:
+            raise RuntimeError("grouped COUNT: pixel index out of range or duplicated")
+        c.to_csv(path + ".tmp", index=False)
+        os.replace(path + ".tmp", path)
+    c = pd.read_csv(path)
+    n = np.zeros(NPIX, np.int64)
+    n[c["pix"].to_numpy()] = c["n"].to_numpy()
+    return n
+
+
+def plan_blocks(todo, counts):
+    """Runs of consecutive todo pixels (raw file present = run break) with summed COUNT below ROWS."""
+    blocks, cur, s = [], [], 0
+    for p in sorted(todo):
+        if cur and (p != cur[-1] + 1 or s + counts[p] >= ROWS):
+            blocks.append(cur)
+            cur, s = [], 0
+        cur.append(p)
+        s += counts[p]
+    return blocks + ([cur] if cur else [])
+
+
+def fetch_block(block, counts, raw_dir):
+    """One data job over the block's id range; each pixel whose rows match its COUNT is written as its raw file."""
+    need = [p for p in block if not os.path.exists(os.path.join(raw_dir, f"pix_{p:03d}.parquet"))]
+    runs = [[p] for p in need[:1]]
+    for p in need[1:]:              # raw files from an earlier run split the block into contiguous runs
+        if p == runs[-1][-1] + 1:
+            runs[-1].append(p)
+        else:
+            runs.append([p])
+    for r in runs:
+        if counts[r].sum() < ROWS:
+            _fetch_run(r, counts, raw_dir)
+
+
+def _fetch_run(need, counts, raw_dir):
+    sid = AC.col("source_id")
+    lo, hi = need[0] * P, (need[-1] + 1) * P
+    t = df(job(f"{select_sql()} WHERE {sid} >= {lo} AND {sid} < {hi} AND ({where_sql()})"))
+    if len(t) != counts[need].sum():
+        print(f"block {need[0]}-{need[-1]}: {len(t)} rows != COUNT {counts[need].sum()}, per-pixel path", flush=True)
+        return
+    t = t[DL["names"]]
+    pix = t["source_id"].to_numpy(np.int64) // P
+    for p in need:
+        part = t[pix == p]
+        if len(part) != counts[p]:
+            continue                # left to fetch_once
+        path = os.path.join(raw_dir, f"pix_{p:03d}.parquet")
+        part.reset_index(drop=True).to_parquet(path + ".tmp", index=False)
+        os.replace(path + ".tmp", path)
+
+
+def fetch_xm_join(groups, raw_dir):
+    """Crossmatch rows for {pix: candidate ids}: one job per run of consecutive pixels, joining the crossmatch table
+    with the release table under the same filter over the run's id range (the server does not know the candidates,
+    which need the DR3 RV list and the frame), then cut locally to the candidates and split into xm_<pix>.parquet
+    (same content as fetch_xm). Checked: integer ids without nulls, every new id inside the range, and fewer rows than
+    ROWS (ROWS is below the proven complete job size, so a silent row cap would have to show up as >= ROWS). A run
+    that fails a check writes nothing: finish_pixel then falls back to fetch_xm (IN lists)."""
+    xm, sid = SRC["crossmatch"], AC.col("source_id", True)     # g. prefix: both tables have a source_id column
+    todo = [p for p in sorted(groups) if not os.path.exists(os.path.join(raw_dir, f"xm_{p:03d}.parquet"))]
+    runs = [[p] for p in todo[:1]]
+    for p in todo[1:]:
+        if p == runs[-1][-1] + 1:
+            runs[-1].append(p)
+        else:
+            runs.append([p])
+    for r in runs:
+        lo, hi = r[0] * P, (r[-1] + 1) * P
+        t = df(job(f"SELECT x.{xm['new_id']} AS source_id_new, x.{xm['old_id']} AS old_id FROM {xm['table']} AS x "
+                   f"JOIN {AC.from_(alias=True)} ON {sid} = x.{xm['new_id']} "
+                   f"WHERE {sid} >= {lo} AND {sid} < {hi} AND ({xm_where_sql()})"))
+        bad = [c for c in ("source_id_new", "old_id")
+               if not pd.api.types.is_integer_dtype(t[c]) or t[c].isna().any()]
+        new = t["source_id_new"].to_numpy(np.int64) if not bad else None
+        if bad or len(t) >= ROWS or not ((new >= lo) & (new < hi)).all():
+            print(f"xm join {r[0]}-{r[-1]}: {len(t)} rows, bad columns {bad} or ids outside the range, "
+                  f"IN-list path", flush=True)
+            continue
+        t = t[["source_id_new", "old_id"]].astype(np.int64)
+        for p in r:
+            part = t[np.isin(new, groups[p])].reset_index(drop=True)
+            path = os.path.join(raw_dir, f"xm_{p:03d}.parquet")
+            part.to_parquet(path + ".tmp", index=False)
+            os.replace(path + ".tmp", path)
+
+
+def prepare_pixel(pix, raw_dir, in_list):
+    """Raw rows (fetched if missing) -> galactocentric frame and in_dr3_rv; returns (table, candidate mask or None)."""
     t = fetch_once(os.path.join(raw_dir, f"pix_{pix:03d}.parquet"), select_sql(), DL["names"], pix)
     g = galactocentric(t, FR["R0_kpc"], FR["z_sun_pc"], FR["v_sun_kms"]) if len(t) else t.assign(
         **{c: pd.Series(dtype=float) for c in ("R", "phi", "z", "vR", "vphi", "vz", "r_cyl_sun_pc")})
     g["source_id"] = g["source_id"].astype(np.int64)
     sid = g["source_id"].to_numpy()
     g["in_dr3_rv"] = in_sorted(sid, in_list) if in_list is not None else False
+    cand = None
     if "crossmatch" in SRC and in_list is not None:
         cand = ~g["in_dr3_rv"].to_numpy() & (g["r_cyl_sun_pc"].to_numpy() <= CUT["r_cyl_max_pc"]) \
             & (np.abs(g["z"].to_numpy() * 1000.0) <= CUT["abs_z_max_pc"])
+    return g, cand
+
+
+def finish_pixel(pix, g, cand, raw_dir, out_dir, in_list):
+    out = os.path.join(out_dir, f"chunk_pix_{pix:03d}.parquet")
+    if cand is not None:
+        sid = g["source_id"].to_numpy()
         xm = fetch_xm(os.path.join(raw_dir, f"xm_{pix:03d}.parquet"), sid[cand])
         new_ids = xm["source_id_new"].to_numpy(np.int64)
         hit = in_sorted(xm["old_id"].to_numpy(np.int64), in_list)
@@ -179,6 +335,30 @@ def ingest_pixel(pix, raw_dir, out_dir, in_list):
     g.to_parquet(out + ".tmp", index=False)
     os.replace(out + ".tmp", out)
     return len(g)
+
+
+def ingest_pixel(pix, raw_dir, out_dir, in_list):
+    out = os.path.join(out_dir, f"chunk_pix_{pix:03d}.parquet")
+    if os.path.exists(out):
+        return len(pd.read_parquet(out, columns=["source_id"]))
+    g, cand = prepare_pixel(pix, raw_dir, in_list)
+    return finish_pixel(pix, g, cand, raw_dir, out_dir, in_list)
+
+
+def ingest_block(block, counts, raw_dir, out_dir, in_list):
+    """Bulk path for a run of pixels; returns {pix: rows}. Pixels without a chunk only."""
+    left = [p for p in block if not os.path.exists(os.path.join(out_dir, f"chunk_pix_{p:03d}.parquet"))]
+    res = {p: len(pd.read_parquet(os.path.join(out_dir, f"chunk_pix_{p:03d}.parquet"), columns=["source_id"]))
+           for p in block if p not in left}
+    if not left:
+        return res
+    fetch_block(left, counts, raw_dir)
+    prep = {p: prepare_pixel(p, raw_dir, in_list) for p in left}
+    if XM_JOIN and in_list is not None and "crossmatch" in SRC:
+        fetch_xm_join({p: g["source_id"].to_numpy()[c] for p, (g, c) in prep.items()}, raw_dir)
+    for p, (g, c) in prep.items():
+        res[p] = finish_pixel(p, g, c, raw_dir, out_dir, in_list)
+    return res
 
 
 def compare_with_dr3(out_dir):
@@ -234,30 +414,40 @@ def main():
         "dr3_rv_list.stamp": (id_fingerprint(in_list) if in_list is not None else "none", "DR3 RV list"),
         "config.stamp": (config_stamp(), "query/frame/cut config")}, "*.parquet")
     print(f"{REL}: {select_sql()} WHERE {where_sql()}", flush=True)
-    stats, lock, t0, errors = {"n": 0, "rows": 0}, threading.Lock(), time.time(), []
+    stats, lock, t0, errors = {"n": 0, "rows": 0, "units_failed": 0}, threading.Lock(), time.time(), []
+    if ROWS:        # bulk access (see ROWS): runs of pixels without a chunk; finished pixels are only counted
+        counts = pixel_counts(raw_dir)
+        has = [p for p in todo if os.path.exists(os.path.join(out_dir, f"chunk_pix_{p:03d}.parquet"))]
+        units = [[p] for p in has] + plan_blocks([p for p in todo if p not in set(has)], counts)
+        print(f"bulk access: {len(units) - len(has)} blocks for {len(todo) - len(has)} pixels "
+              f"(job_rows {ROWS:,}, xm_join {XM_JOIN})", flush=True)
+    else:
+        units, counts = [[p] for p in todo], None
 
-    def worker(pixels):
-        for pix in pixels:
+    def worker(units):
+        for u in units:
             if stats.get("stop"):
                 return
             try:
-                n = ingest_pixel(pix, raw_dir, out_dir, in_list)
+                res = ingest_block(u, counts, raw_dir, out_dir, in_list) if ROWS else                     {u[0]: ingest_pixel(u[0], raw_dir, out_dir, in_list)}
             except Exception as e:      # keep the other pixels going, fail loudly at the end
                 with lock:
-                    errors.append((pix, repr(e)[:300]))
-                    if stats["n"] == 0 and len(errors) >= NTHREADS:
-                        stats["stop"] = True        # first pixel of every thread failed: query or service broken
-                print(f"pixel {pix} FAILED: {repr(e)[:300]}", flush=True)
+                    errors.extend((pix, repr(e)[:300]) for pix in u)
+                    stats["units_failed"] += 1
+                    if stats["n"] == 0 and stats["units_failed"] >= NTHREADS:
+                        stats["stop"] = True        # first unit of every thread failed: query or service broken
+                print(f"pixel {u[0]}{'-' + str(u[-1]) if len(u) > 1 else ''} FAILED: {repr(e)[:300]}", flush=True)
                 continue
             with lock:
-                stats["n"] += 1
-                stats["rows"] += n
-                if a.test or stats["n"] % 25 == 0:
+                before = stats["n"]
+                stats["n"] += len(res)
+                stats["rows"] += sum(res.values())
+                if a.test or stats["n"] // 25 > before // 25:
                     el = time.time() - t0
                     print(f"{stats['n']}/{len(todo)} pixels, {stats['rows']:,} rows, {el / 60:.1f} min, "
                           f"ETA {el / stats['n'] * (len(todo) - stats['n']) / 60:.0f} min", flush=True)
 
-    ths = [threading.Thread(target=worker, args=(todo[k::NTHREADS],)) for k in range(NTHREADS)]
+    ths = [threading.Thread(target=worker, args=(units[k::NTHREADS],)) for k in range(NTHREADS)]
     for t in ths:
         t.start()
     for t in ths:

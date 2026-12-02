@@ -159,6 +159,29 @@ def reframe(R, phi, z, vR, vphi, vz, old, new):
     return Rn, phin, zn, (x * vx + y * vy) / Rn, (x * vy - y * vx) / Rn, vzn
 
 
+GAIA_CREDENTIALS = os.environ.get("GAIA_CREDENTIALS", os.path.join(os.path.expanduser("~"), ".gaia_credentials"))
+
+
+def archive_login(tap):
+    """Log in to the archive (astroquery Gaia or TapPlus) if the credentials file exists: two lines, user and
+    password, outside the repository, never read or printed by the scripts beyond passing it to astroquery.
+    Access only: query texts, stamps and rows are the same as anonymous. Reason: ESA counts all anonymous users as
+    one user with one 50-job queue, which was full on the DR4 release day (2.12.2026, HTTP 429 on every job).
+    Returns True if logged in, False if there is no file (anonymous, as before)."""
+    if not os.path.exists(GAIA_CREDENTIALS):
+        return False
+    with open(GAIA_CREDENTIALS, encoding="utf-8-sig") as fh:
+        lines = [x.strip() for x in fh.read().splitlines()]
+    if len(lines) < 2 or not lines[0] or not lines[1]:      # user and password line both needed; nothing printed
+        print(f"archive: {GAIA_CREDENTIALS} incomplete (needs user and password line), anonymous", flush=True)
+        return False
+    # TAP server only: astroquery's Gaia.login also logs in to the data (datalink) server, which the ADQL jobs do not
+    # use and which reset the connection on 2.12.2026
+    from astroquery.utils.tap.core import TapPlus
+    TapPlus.login(tap, credentials_file=GAIA_CREDENTIALS)
+    return True
+
+
 def archive_fetch_range(job, select, where, lo, hi, limit=45_000, id_col="source_id"):
     """All rows of `select` with id_col in [lo, hi) AND `where`, checked against COUNT(*).
     `select` is "SELECT <cols> FROM <table or join>"; `job(adql)` returns an astropy table or DataFrame.
