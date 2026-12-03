@@ -450,6 +450,9 @@ def main():
                     print(f"{stats['n']}/{len(todo)} pixels, {stats['rows']:,} rows, {el / 60:.1f} min, "
                           f"ETA {el / stats['n'] * (len(todo) - stats['n']) / 60:.0f} min", flush=True)
 
+    if len(units) > len(has if ROWS else []):
+        gaia()      # import astroquery/astropy and log in once before the threads: with cached pixel counts nothing
+        # else does, and parallel first imports deadlocked astropy.logger on 3.12.2026 (access only, same rows)
     ths = [threading.Thread(target=worker, args=(units[k::NTHREADS],)) for k in range(NTHREADS)]
     for t in ths:
         t.start()
