@@ -13,6 +13,7 @@ Output: data/spiral/<release>_sample.parquet (float32), outputs/45_spiral_sample
         (DR3 without suffix; rows per half A/B and, if present, the new stars)
 Run:    py scripts/45_spiral_sample.py
 """
+import glob
 import os
 
 import numpy as np
@@ -63,7 +64,12 @@ def ring_counts(out):
 def main():
     want = ["source_id", "parallax", "parallax_error", "rv_error", "ruwe", "G", "l", "b",
             "R", "phi", "z", "vR", "vphi", "vz", "r_cyl"]
-    ds = pads.dataset(os.path.join(ROOT, SRC["local_table"]), format="parquet")
+    # only the chunk files: 52 also writes config.stamp and dr3_rv_list.stamp into the DR4 folder, which pyarrow
+    # would try to open as parquet (fixed 3.12.2026 before any statistic was computed; same rows)
+    files = sorted(glob.glob(os.path.join(ROOT, SRC["local_table"], "chunk_*.parquet")))
+    if not files:
+        raise SystemExit(f"no chunk_*.parquet in {SRC['local_table']}")
+    ds = pads.dataset(files, format="parquet")
     flt = (pads.field(COL["r_cyl"]) <= CUT["r_cyl_max_pc"]) & (pads.field(COL["ruwe"]) < CUT["ruwe_max"])
     flags = [c for c in ("in_dr3_rv", "xm_in_dr3_rv") if c in ds.schema.names]   # written by 52; absent in DR3
     extra = flags + (["n_xm"] if flags and "n_xm" in ds.schema.names else [])
