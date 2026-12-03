@@ -302,7 +302,8 @@ def main():
     if NEW:      # ARI or ESA: counts of two services must not mix on resume (DR3 folder is finished, has no tap.stamp)
         stamps["tap.stamp"] = (TAP_URL, "TAP service")
     check_stamps([OUT], stamps, "counts_t*.csv")
-    todo = [p for p in range(NPIX) if p not in done_pixels()]
+    have = done_pixels()     # once: inside the comprehension it reread all count files for each of 12288 pixels
+    todo = [p for p in range(NPIX) if p not in have]      # (~3 h at 10k pixels on disk; fixed 3.12.2026, access only)
     print(f"{len(todo)} of {NPIX} pixels to do", flush=True)
     stats, lock = {"n": 0, "todo": len(todo), "t0": time.time(), "failed": [], "checked": 0}, threading.Lock()
     if BLOCK:       # bulk access: aligned blocks with at least one pixel to do; done pixels are recounted and compared
